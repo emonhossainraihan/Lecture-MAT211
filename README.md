@@ -1,8 +1,27 @@
 # MAT211: Calculus-II Lecture Notes
 
-This repository contains lecture notes, source files, and compiled PDFs for **MAT211: Calculus-II**.
+[Read the compiled lecture notes](main.pdf) or browse the LaTeX sources by unit.
 
-The notes are written in LaTeX and are intended for students taking MAT211. The repository includes both the `.tex` source files and the corresponding compiled `.pdf` files so that students can either read the notes directly or study the LaTeX source.
+## Lecture units
+
+| Lectures | Unit | Topics |
+| --- | --- | --- |
+| 01–06 | [Foundations](Lectures/Foundations/) | Linear approximation, vector and metric spaces, sequences, and limits |
+| 07–12 | [Differentiation](Lectures/Differentiation/) | Partial and total derivatives, Jacobians, the chain rule, and the inverse and implicit function theorems |
+| 13–14 | [Taylor Series and Extrema](Lectures/Taylor-and-Extrema/) | Taylor expansion, the Hessian, and the second derivative test |
+| 15–16 | [Integration](Lectures/Integration/) | Double integrals, changes of variables, and volume |
+
+[main.tex](main.tex) assembles the lectures in order. The shared figures are in [Lectures/images](Lectures/images/), and the bibliography is in [bib.bib](bib.bib).
+
+## Build the notes
+
+Run this command from the project root with a LaTeX distribution and `latexmk` installed.
+
+```sh
+latexmk -pdf -outdir=build main.tex
+```
+
+The build writes `build/main.pdf` and its auxiliary files to `build/`. The checked-in [main.pdf](main.pdf) is the published copy.
 
 ## Reference Books
 - Multivariable Mathematics: Linear Algebra, Multivariable Calculus, and Manifolds by Theodore Shifrin
