@@ -1,6 +1,6 @@
 \newpage
 \section{Lecture-13}
-\subsection{Taylor Series and Local Extrema}
+\subsection{Taylor Series}
 
 \begingroup
 \colorlet{taylorblue}{blue!60!black}
@@ -8,9 +8,8 @@
 \colorlet{taylorred}{red!65!black}
 
 The total derivative gives the linear approximation to a function near a point.
-At an interior extremum, this linear term vanishes. The next term, a quadratic
-form built from the second partial derivatives, often tells us whether the
-function increases or decreases as we move away from the point.
+Taylor expansion adds a quadratic term built from the second partial derivatives.
+In Lecture~14, we will use this term to classify critical points.
 
 \subsubsection*{Taylor expansion in one variable}
 
@@ -223,6 +222,9 @@ Taylor's theorem for \(C^{m+1}\) functions gives
 Here \(\mathcal D_{\mathbf h}^{\,0}f=f\). Each application contributes
 one power of the displacement components.
 
+\newpage
+\subsubsection*{Worked Taylor expansions}
+
 \begin{example}[Expanding \(e^x\cos y\) at the origin]
 The first and second partial derivatives are
 \[
@@ -253,165 +255,6 @@ order than the quadratic scale. The \(2hk\) term captures an effect of
 changing both variables that disappears on either coordinate axis in
 the displacement plane.
 \end{example}
-
-\subsubsection*{Critical points and the Hessian}
-
-A local minimum at \(\mathbf p\) means \(f(\mathbf p)\le f(\mathbf x)\)
-for all \(\mathbf x\) sufficiently close to \(\mathbf p\). A local maximum
-reverses the inequality. The extremum is \emph{strict} if the inequality
-is strict for every nearby \(\mathbf x\ne\mathbf p\).
-At a differentiable interior extremum the restriction to each coordinate
-line has derivative zero, so \(\nabla f(\mathbf p)=\mathbf 0\). We
-call any point with zero gradient a \emph{critical point}. It is a
-saddle point if every neighborhood contains values both above and below
-\(f(\mathbf p)\).
-
-At a critical point the linear term drops out. Put
-\(Q(\mathbf h)=\mathbf h^{\mathsf T}H_f(\mathbf p)\mathbf h\). Then
-\[
-    f(\mathbf p+\mathbf h)-f(\mathbf p)
-    =\tfrac12 Q(\mathbf h)+R_2(\mathbf h),\qquad
-    \frac{R_2(\mathbf h)}{\lVert\mathbf h\rVert^2}\longrightarrow 0.
-\]
-In one variable, \(Q(h)=f''(p)h^2\), which recovers the usual second
-derivative test. In several variables, the sign can depend on the
-direction of \(\mathbf h\).
-
-\begin{theorem}[Second derivative test in \(n\) variables]
-Let \(f\) be \(C^2\) near a critical point \(\mathbf p\).
-If \(Q\) is positive for every nonzero \(\mathbf h\), then
-\(\mathbf p\) is a strict local minimum. If \(Q\) is negative for every
-nonzero \(\mathbf h\), then it is a strict local maximum. If \(Q\) takes
-both signs, then \(\mathbf p\) is a saddle point.
-\end{theorem}
-
-\begin{proof}
-If \(Q\) is positive definite, its minimum \(\mu\) on the unit sphere
-is positive by compactness. Since \(Q\) is quadratic,
-\(Q(\mathbf h)\ge\mu\lVert\mathbf h\rVert^2\). For sufficiently small
-nonzero \(\mathbf h\) we have
-\(\lvert R_2(\mathbf h)\rvert\le\tfrac\mu4\lVert\mathbf h\rVert^2\).
-It follows that
-\[
-    f(\mathbf p+\mathbf h)-f(\mathbf p)
-    \ge \frac{\mu}{4}\lVert\mathbf h\rVert^2>0.
-\]
-Applying this argument to \(-f\) proves the maximum case.
-If \(Q\) is indefinite, choose unit vectors \(\mathbf v_+\) and
-\(\mathbf v_-\) where \(Q\) has opposite signs. Along
-\(\mathbf h=t\mathbf v_\pm\), the change has leading term
-\(\tfrac12t^2 Q(\mathbf v_\pm)\), so the two signs occur arbitrarily
-close to the critical point.
-\end{proof}
-
-In orthonormal eigenvector coordinates \(u_1,\ldots,u_n\) for the
-symmetric Hessian, \(Q=\sum_i\lambda_i u_i^2\).
-The eigenvalues \(\lambda_i\) give its sign in the corresponding
-directions. In higher dimensions their product, the determinant, can
-agree for Hessians with different sign patterns.
-
-\subsubsection*{The determinant test in two variables}
-
-Write \(A=f_{xx}(\mathbf p)\), \(B=f_{xy}(\mathbf p)\), and
-\(C=f_{yy}(\mathbf p)\). The Hessian determinant is \(D=AC-B^2\),
-and \(Q(h,k)=Ah^2+2Bhk+Ck^2\). When \(A\ne 0\), completing the square
-gives
-\[
-    Q(h,k)=A\left(h+\frac BA k\right)^2+\frac{D}{A}k^2.
-\]
-If \(D>0\), then \(A\ne 0\) and both coefficients have the sign of \(A\).
-If \(D<0\) and \(A\ne 0\), the directions \(k=0\) and \(h=-Bk/A\)
-have opposite signs. If \(D<0\) and \(A=0\), then \(B\ne 0\) and
-\(Q(h,1)=2Bh+C\) takes both signs as \(h\) varies.
-
-\begin{center}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}lll@{}}
-    \textbf{Condition} & \textbf{Quadratic form} & \textbf{Conclusion}\\
-    \hline
-    \(D>0,\ A>0\) & Positive definite & Strict local minimum\\
-    \(D>0,\ A<0\) & Negative definite & Strict local maximum\\
-    \(D<0\)       & Indefinite & Saddle point\\
-    \(D=0\)       & Zero in a nonzero direction & Test inconclusive
-\end{tabular}
-\end{center}
-
-Another way to see where \(D\) comes from is to set \(s=h/k\) for
-\(k\ne 0\). Then \(Q(h,k)=k^2(As^2+2Bs+C)\), whose quadratic
-discriminant for \(A\ne 0\) is \(-4D\). The omitted direction \(k=0\)
-has sign determined by \(Ah^2\).
-
-\subsubsection*{Classifying critical points}
-
-\begin{example}[Strict local minimum]
-For \(f(x,y)=x^2+xy+y^2\), the equations \(2x+y=0\) and \(x+2y=0\)
-give the only critical point \((0,0)\).
-Here \(A=2\), \(B=1\), \(C=2\), and \(D=3>0\). Since \(A>0\),
-the origin is a strict local minimum. Completing the square gives
-\(f(x,y)=(x+y/2)^2+3y^2/4\).
-\end{example}
-
-\begin{example}[Strict local maximum]
-For \(f(x,y)=4-x^2+xy-2y^2\), solving \(-2x+y=0\) and \(x-4y=0\)
-gives \((0,0)\). Here \(A=-2\), \(B=1\), \(C=-4\), and \(D=7>0\).
-Since \(A<0\), the origin is a strict local maximum. In fact,
-\(f(x,y)-4=-(x-y/2)^2-7y^2/4\).
-\end{example}
-
-\begin{example}[Saddle point]
-For \(f(x,y)=x^2+4xy+y^2\), solving \(2x+4y=0\) and \(4x+2y=0\)
-gives \((0,0)\). Even though \(A=C=2>0\), the mixed partial \(B=4\)
-gives \(D=-12<0\). Along either coordinate axis the function is
-positive away from the origin. Along the diagonals we find
-\[
-    f(t,t)=6t^2>0,\qquad f(t,-t)=-2t^2<0 \qquad (t\ne 0).
-\]
-These two directions display the saddle.
-\end{example}
-
-\begin{center}
-\begin{tikzpicture}
-\pgfplotsset{taylor surface/.style={
-    width=.29\linewidth,height=3.5cm,scale only axis,axis lines=none,
-    view={-22}{31},domain=-1:1,y domain=-1:1,samples=15,samples y=15,
-    title style={font=\small},z buffer=sort
-}}
-\begin{axis}[taylor surface,name=taylorMinimum,title={Minimum},
-    colormap={taylorMin}{color(0cm)=(taylorgreen!26);color(1cm)=(taylorgreen)}]
-    \addplot3[surf,shader=faceted interp,faceted color=black!22]{x^2+x*y+y^2};
-    \addplot3[only marks,mark=*,mark size=1.7pt,mark options={draw=black,fill=white}] coordinates {(0,0,0)};
-\end{axis}
-\begin{axis}[taylor surface,name=taylorMaximum,at={(taylorMinimum.east)},
-    anchor=west,xshift=.26cm,title={Maximum},
-    colormap={taylorMax}{color(0cm)=(taylorblue!26);color(1cm)=(taylorblue)}]
-    \addplot3[surf,shader=faceted interp,faceted color=black!22]{4-x^2+x*y-2*y^2};
-    \addplot3[only marks,mark=*,mark size=1.7pt,mark options={draw=black,fill=white}] coordinates {(0,0,4)};
-\end{axis}
-\begin{axis}[taylor surface,at={(taylorMaximum.east)},anchor=west,
-    xshift=.26cm,title={Saddle},
-    colormap={taylorSad}{color(0cm)=(taylorred!26);color(1cm)=(taylorred)}]
-    \addplot3[surf,shader=faceted interp,faceted color=black!22]{x^2+4*x*y+y^2};
-    \addplot3[only marks,mark=*,mark size=1.7pt,mark options={draw=black,fill=white}] coordinates {(0,0,0)};
-\end{axis}
-\end{tikzpicture}
-\end{center}
-
-\subsubsection*{When the determinant is zero}
-
-When \(D=0\), the Hessian is singular, so its quadratic form vanishes
-along at least one nonzero direction. Higher-order terms can decide the
-classification. The following functions all have zero Hessian at the
-origin, with different classifications.
-\[
-\begin{array}{ll}
-    x^4+y^4    & \text{strict local minimum},\\
-    -x^4-y^4   & \text{strict local maximum},\\
-    x^4-y^4    & \text{saddle point}.
-\end{array}
-\]
-For the last function, the \(x\)-axis gives positive values and the
-\(y\)-axis gives negative ones. Each case therefore requires examining
-the function beyond its quadratic approximation.
 
 \smallskip
 {\small\noindent The source handout credits \emph{Multivariable Calculus 16:

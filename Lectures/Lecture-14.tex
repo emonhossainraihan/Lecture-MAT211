@@ -1,382 +1,169 @@
 \newpage
 \section{Lecture-14}
-\subsection{Double Integrals}
-\begin{definition}
-    Assume $D\subseteq\mathbb R^2$ is bounded, and let $f(x,y)$ be bounded on $D$. Let $A$ be a rectangle containing $D$, and define $$\Tilde{f}(x,y)=\begin{cases}
-        f(x,y), & (x,y)\in D\\
-        0, & (x,y)\in A\setminus D
-    \end{cases}$$
-    then we redefine, 
-    $$
-    \iint_D f(x,y)dxdy=\iint_A \Tilde{f}(x,y)dxdy 
-    $$
-\end{definition}
-Properties of double integrals:
-\begin{enumerate}
-    \item if $f(x,y)$ is continuous on $D$ then the integral $\iint_D f(x,y)dxdy$ exists.
-    \item if $f(x,y)$ is ``almost" continuous then $f$ is integrable on $D$.
-    \item (Linearity) Assume $f,g$ are integrable on $D$, 
-    $$\iint_{D}\alpha f+\beta g=\alpha\iint_{D}f+\beta \iint_{D}g$$
-    \item (Monotonicity) If $f\leq g$ then
-    $$\iint_{D} f\leq \iint_{D} g$$
-    \item No formula for $\iint_{D} fg$
-    \item If $|f|$ is integrable and $$\left|\iint_{D}f\right|\leq \iint_{D}|f|$$
-    \item $$m\operatorname{Area}(D)\leq\iint_{D} f\leq M\operatorname{Area}(D)$$
-    \item if $f$ is continuous on $D$, and $D$ is connected then $$\iint_{D} f(x,y)dxdy=f(x_0,y_0)\operatorname{Area}(D)$$ 
-    \begin{proof}
-    $$m\leq\frac{\iint_{D} f}{\operatorname{Area}(D)}\leq M\stackrel{IVT}{\implies} \exists (x_0,y_0)\in D:f(x_0,y_0)=\frac{\iint_{D} f}{\operatorname{Area}(D)}$$
-    \end{proof}
-    \item (Additivity) if $D=D_1\cup D_2$ and $D_1\cap D_2=\emptyset$ or $D_1\cap D_2$ is of $0$ area, t hen, 
-    $$
-    \iint_{D} f=\iint_{D_1} f+\iint_{D_2} f
-    $$
-\end{enumerate}
-\begin{theorem}
-If \(f(x,y)\) is continuous on
+\subsection{Local Extrema and the Second Derivative Test}
+
+\begingroup
+\colorlet{taylorblue}{blue!60!black}
+\colorlet{taylorgreen}{green!45!black}
+\colorlet{taylorred}{red!65!black}
+
+\subsubsection*{Critical points and the Hessian}
+
+A local minimum at \(\mathbf p\) means \(f(\mathbf p)\le f(\mathbf x)\)
+for all \(\mathbf x\) sufficiently close to \(\mathbf p\). A local maximum
+reverses the inequality. The extremum is \emph{strict} if the inequality
+is strict for every nearby \(\mathbf x\ne\mathbf p\).
+At a differentiable interior extremum the restriction to each coordinate
+line has derivative zero, so \(\nabla f(\mathbf p)=\mathbf 0\). We
+call any point with zero gradient a \emph{critical point}. It is a
+saddle point if every neighborhood contains values both above and below
+\(f(\mathbf p)\).
+
+In the Taylor expansion from Lecture~13, the linear term vanishes at a critical point. Put
+\(Q(\mathbf h)=\mathbf h^{\mathsf T}H_f(\mathbf p)\mathbf h\). Then
 \[
-D=[a,b]\times[c,d],
+    f(\mathbf p+\mathbf h)-f(\mathbf p)
+    =\tfrac12 Q(\mathbf h)+R_2(\mathbf h),\qquad
+    \frac{R_2(\mathbf h)}{\lVert\mathbf h\rVert^2}\longrightarrow 0.
 \]
-then
-\[
-\iint_D f(x,y)\,dA
-=
-\int_a^b \int_c^d f(x,y)\,dy\,dx
-=
-\int_c^d \int_a^b f(x,y)\,dx\,dy.
-\]
-These integrals are called \emph{iterated integrals}.
+In one variable, \(Q(h)=f''(p)h^2\), which recovers the usual second
+derivative test. In several variables, the sign can depend on the
+direction of \(\mathbf h\).
+
+\begin{theorem}[Second derivative test in \(n\) variables]
+Let \(f\) be \(C^2\) near a critical point \(\mathbf p\).
+If \(Q\) is positive for every nonzero \(\mathbf h\), then
+\(\mathbf p\) is a strict local minimum. If \(Q\) is negative for every
+nonzero \(\mathbf h\), then it is a strict local maximum. If \(Q\) takes
+both signs, then \(\mathbf p\) is a saddle point.
 \end{theorem}
-\begin{example}
-    $f(x,y)=xy$ where $D=[1,2]\times\left[\frac\pi4,\frac\pi3\right]$
-    \begin{align*}
-        \iint_D xy dxdy &= \int_1^2 \left(\int_{y=\frac\pi3}^{y=\frac\pi4} xy dy\right)dx\\
-        &= \int_1^2 \left( \left.x\frac{y^2}{2}\right|_{y=\frac\pi3}^{y=\frac\pi4}\right)\\
-        &= \frac12\left[\left(\frac\pi3\right)^2-\left(\frac\pi4\right)^2\right]\int_1^2 xdx\\
-        &= \frac12 \left(\frac{\pi^2}{9}-\frac{\pi^2}{16}\right)\left.\frac{x^2}{2}\right|_1^2
-    \end{align*}
-\end{example}
-\begin{example}
-    A standard counterexample (showing that Fubini's theorem can fail when the hypotheses are not satisfied) is the function
-\[
-f(x,y)=
-\begin{cases}
-\dfrac{x^2-y^2}{(x^2+y^2)^2}, & (x,y)\ne(0,0),\\[6pt]
-0, & (0,0),
-\end{cases}
-\]
-defined on the square \([-1,1]\times[-1,1]\).
 
-This function is not continuous at \((0,0)\).
-
-For fixed \(x\ne 0\),
+\begin{proof}
+If \(Q\) is positive definite, its minimum \(\mu\) on the unit sphere
+is positive by compactness. Since \(Q\) is quadratic,
+\(Q(\mathbf h)\ge\mu\lVert\mathbf h\rVert^2\). For sufficiently small
+nonzero \(\mathbf h\) we have
+\(\lvert R_2(\mathbf h)\rvert\le\tfrac\mu4\lVert\mathbf h\rVert^2\).
+It follows that
 \[
-\int_{-1}^1 f(x,y)\,dy
-=
-\int_{-1}^1 \frac{x^2-y^2}{(x^2+y^2)^2}\,dy
-=
-\left[\frac{y}{x^2+y^2}\right]_{-1}^{1}
-=
-\frac{2}{1+x^2}.
+    f(\mathbf p+\mathbf h)-f(\mathbf p)
+    \ge \frac{\mu}{4}\lVert\mathbf h\rVert^2>0.
 \]
-Therefore,
-\[
-\int_{-1}^1\left(\int_{-1}^1 f(x,y)\,dy\right)dx
-=
-\int_{-1}^1 \frac{2}{1+x^2}\,dx
-=
-\pi.
-\]
+Applying this argument to \(-f\) proves the maximum case.
+If \(Q\) is indefinite, choose unit vectors \(\mathbf v_+\) and
+\(\mathbf v_-\) where \(Q\) has opposite signs. Along
+\(\mathbf h=t\mathbf v_\pm\), the change has leading term
+\(\tfrac12t^2 Q(\mathbf v_\pm)\), so the two signs occur arbitrarily
+close to the critical point.
+\end{proof}
 
-On the other hand, for fixed \(y\ne 0\),
-\[
-\int_{-1}^1 f(x,y)\,dx
-=
-\int_{-1}^1 \frac{x^2-y^2}{(x^2+y^2)^2}\,dx
-=
-\left[-\frac{x}{x^2+y^2}\right]_{-1}^{1}
-=
--\frac{2}{1+y^2}.
-\]
-Hence,
-\[
-\int_{-1}^1\left(\int_{-1}^1 f(x,y)\,dx\right)dy
-=
-\int_{-1}^1 -\frac{2}{1+y^2}\,dy
-=
--\pi.
-\]
+In orthonormal eigenvector coordinates \(u_1,\ldots,u_n\) for the
+symmetric Hessian, \(Q=\sum_i\lambda_i u_i^2\).
+The eigenvalues \(\lambda_i\) give its sign in the corresponding
+directions. In higher dimensions their product, the determinant, can
+agree for Hessians with different sign patterns.
 
-Thus,
+\subsubsection*{The determinant test in two variables}
+
+Write \(A=f_{xx}(\mathbf p)\), \(B=f_{xy}(\mathbf p)\), and
+\(C=f_{yy}(\mathbf p)\). The Hessian determinant is \(D=AC-B^2\),
+and \(Q(h,k)=Ah^2+2Bhk+Ck^2\). When \(A\ne 0\), completing the square
+gives
 \[
-\int_{-1}^1 \int_{-1}^1 f(x,y)\,dy\,dx = \pi,
-\qquad
-\int_{-1}^1 \int_{-1}^1 f(x,y)\,dx\,dy = -\pi.
+    Q(h,k)=A\left(h+\frac BA k\right)^2+\frac{D}{A}k^2.
 \]
-
-So the two iterated integrals are different.
-\end{example}
-
+If \(D>0\), then \(A\ne 0\) and both coefficients have the sign of \(A\).
+If \(D<0\) and \(A\ne 0\), the directions \(k=0\) and \(h=-Bk/A\)
+have opposite signs. If \(D<0\) and \(A=0\), then \(B\ne 0\) and
+\(Q(h,1)=2Bh+C\) takes both signs as \(h\) varies.
 
 \begin{center}
-\begin{tikzpicture}[scale=1.0, >=Stealth, every node/.style={font=\small}]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+    \textbf{Condition} & \textbf{Quadratic form} & \textbf{Conclusion}\\
+    \hline
+    \(D>0,\ A>0\) & Positive definite & Strict local minimum\\
+    \(D>0,\ A<0\) & Negative definite & Strict local maximum\\
+    \(D<0\)       & Indefinite & Saddle point\\
+    \(D=0\)       & Zero in a nonzero direction & Test inconclusive
+\end{tabular}
+\end{center}
 
-% ===================== Case 1 =====================
-\begin{scope}[xshift=0cm, yshift=0cm]
-    \node at (2.7,5.0) {Case 1};
+Another way to see where \(D\) comes from is to set \(s=h/k\) for
+\(k\ne 0\). Then \(Q(h,k)=k^2(As^2+2Bs+C)\), whose quadratic
+discriminant for \(A\ne 0\) is \(-4D\). The omitted direction \(k=0\)
+has sign determined by \(Ah^2\).
 
-    % Axes
-    \draw[->] (0,0) -- (5.2,0) node[right] {$x$};
-    \draw[->] (0,0) -- (0,4.3) node[above] {$y$};
+\subsubsection*{Classifying critical points}
 
-    % Vertical dashed lines
-    \draw[dashed] (1,0) -- (1,3.0);
-    \draw[dashed] (4.2,0) -- (4.2,2.1);
-    \node[below] at (1,0) {$a$};
-    \node[below] at (4.2,0) {$b$};
+\begin{example}[Strict local minimum]
+For \(f(x,y)=x^2+xy+y^2\), the equations \(2x+y=0\) and \(x+2y=0\)
+give the only critical point \((0,0)\).
+Here \(A=2\), \(B=1\), \(C=2\), and \(D=3>0\). Since \(A>0\),
+the origin is a strict local minimum. Completing the square gives
+\(f(x,y)=(x+y/2)^2+3y^2/4\).
+\end{example}
 
-    % Shaded region
-    \fill[green!35]
-        plot[smooth] coordinates {
-            (1,3.0) (1.5,2.8) (2.0,2.9) (2.8,3.9) (3.5,3.3) (4.2,2.1)
-        }
-        --
-        plot[smooth] coordinates {
-            (4.2,2.1) (3.6,1.8) (2.8,1.7) (2.0,1.7) (1.4,1.9) (1,2.2)
-        }
-        -- cycle;
+\begin{example}[Strict local maximum]
+For \(f(x,y)=4-x^2+xy-2y^2\), solving \(-2x+y=0\) and \(x-4y=0\)
+gives \((0,0)\). Here \(A=-2\), \(B=1\), \(C=-4\), and \(D=7>0\).
+Since \(A<0\), the origin is a strict local maximum. In fact,
+\(f(x,y)-4=-(x-y/2)^2-7y^2/4\).
+\end{example}
 
-    % Top and bottom curves
-    \draw[red, thick]
-        plot[smooth] coordinates {
-            (1,3.0) (1.5,2.8) (2.0,2.9) (2.8,3.9) (3.5,3.3) (4.2,2.1)
-        };
+\begin{example}[Saddle point]
+For \(f(x,y)=x^2+4xy+y^2\), solving \(2x+4y=0\) and \(4x+2y=0\)
+gives \((0,0)\). Even though \(A=C=2>0\), the mixed partial \(B=4\)
+gives \(D=-12<0\). Along either coordinate axis the function is
+positive away from the origin. Along the diagonals we find
+\[
+    f(t,t)=6t^2>0,\qquad f(t,-t)=-2t^2<0 \qquad (t\ne 0).
+\]
+These two directions display the saddle.
+\end{example}
 
-    \draw[blue, thick]
-        plot[smooth] coordinates {
-            (1,2.2) (1.4,1.9) (2.0,1.7) (2.8,1.7) (3.6,1.8) (4.2,2.1)
-        };
-
-    % Labels
-    \node at (2.15,3.65) {$y=g_2(x)$};
-    \node at (3.1,1.45) {$y=g_1(x)$};
-\end{scope}
-
-% ===================== Case 2 =====================
-\begin{scope}[xshift=8.0cm, yshift=-0.1cm]
-    \node at (1.8,5.0) {Case 2};
-
-    % Axes
-    \draw[->] (-0.8,0) -- (3.7,0) node[right] {$x$};
-    \draw[->] (0,0) -- (0,4.9) node[above] {$y$};
-
-    % Dashed horizontal lines
-    \draw[dashed] (0,4.0) -- (0.75,4.0);
-    \draw[dashed] (0,1.0) -- (0.95,1.0);
-
-    % Labels on y-axis
-    \node[left] at (0,4.0) {$d$};
-    \node[left] at (0,1.5) {$c$};
-
-    % --- Filled region ---
-    % Go along left boundary from top to bottom,
-    % then bottom segment,
-    % then right boundary from bottom to top,
-    % then top segment back to the start.
-    \fill[green!35]
-        plot[smooth] coordinates {
-            (0.75,4.0)
-            (0.60,3.4)
-            (0.55,2.6)
-            (0.65,1.8)
-            (0.90,1.0)
-        }
-        --
-        (1.75,1.0)
-        plot[smooth] coordinates {
-            (1.75,1.0)
-            (2.35,1.4)
-            (2.60,2.3)
-            (2.45,3.2)
-            (2.05,3.8)
-            (1.55,4.0)
-        }
-        --
-        (0.75,4.0)
-        -- cycle;
-
-    % Left boundary x = h_1(y)
-    \draw[blue, thick]
-        plot[smooth] coordinates {
-            (0.75,4.0)
-            (0.60,3.4)
-            (0.55,2.6)
-            (0.65,1.8)
-            (0.90,1.0)
-        };
-
-    % Right boundary x = h_2(y)
-    \draw[red, thick]
-        plot[smooth] coordinates {
-            (1.75,1.0)
-            (2.35,1.4)
-            (2.60,2.3)
-            (2.45,3.2)
-            (2.05,3.8)
-            (1.55,4.0)
-        };
-
-    % Top and bottom boundary segments
-    \draw[green!50!black, thick] (0.75,4.0) -- (1.55,4.0);
-    \draw[green!50!black, thick] (0.90,1.0) -- (1.75,1.0);
-
-    % Curve labels
-    \node at (2.2,3.7) {$x=h_2(y)$};
-    \node at (0.95,1.7) {$x=h_1(y)$};
-\end{scope}
-
+\begin{center}
+\begin{tikzpicture}
+\pgfplotsset{taylor surface/.style={
+    width=.29\linewidth,height=3.5cm,scale only axis,axis lines=none,
+    view={-22}{31},domain=-1:1,y domain=-1:1,samples=15,samples y=15,
+    title style={font=\small},z buffer=sort
+}}
+\begin{axis}[taylor surface,name=taylorMinimum,title={Minimum},
+    colormap={taylorMin}{color(0cm)=(taylorgreen!26);color(1cm)=(taylorgreen)}]
+    \addplot3[surf,shader=faceted interp,faceted color=black!22]{x^2+x*y+y^2};
+    \addplot3[only marks,mark=*,mark size=1.7pt,mark options={draw=black,fill=white}] coordinates {(0,0,0)};
+\end{axis}
+\begin{axis}[taylor surface,name=taylorMaximum,at={(taylorMinimum.east)},
+    anchor=west,xshift=.26cm,title={Maximum},
+    colormap={taylorMax}{color(0cm)=(taylorblue!26);color(1cm)=(taylorblue)}]
+    \addplot3[surf,shader=faceted interp,faceted color=black!22]{4-x^2+x*y-2*y^2};
+    \addplot3[only marks,mark=*,mark size=1.7pt,mark options={draw=black,fill=white}] coordinates {(0,0,4)};
+\end{axis}
+\begin{axis}[taylor surface,at={(taylorMaximum.east)},anchor=west,
+    xshift=.26cm,title={Saddle},
+    colormap={taylorSad}{color(0cm)=(taylorred!26);color(1cm)=(taylorred)}]
+    \addplot3[surf,shader=faceted interp,faceted color=black!22]{x^2+4*x*y+y^2};
+    \addplot3[only marks,mark=*,mark size=1.7pt,mark options={draw=black,fill=white}] coordinates {(0,0,0)};
+\end{axis}
 \end{tikzpicture}
 \end{center}
 
-\vspace{0.5em}
+\subsubsection*{When the determinant is zero}
 
-We will often use \emph{set builder notation} to describe these regions. Here is
-the definition for the region in Case 1:
+When \(D=0\), the Hessian is singular, so its quadratic form vanishes
+along at least one nonzero direction. Higher-order terms can decide the
+classification. The following functions all have zero Hessian at the
+origin, with different classifications.
 \[
-D=\{(x,y)\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\}
+\begin{array}{ll}
+    x^4+y^4    & \text{strict local minimum},\\
+    -x^4-y^4   & \text{strict local maximum},\\
+    x^4-y^4    & \text{saddle point}.
+\end{array}
 \]
+For the last function, the \(x\)-axis gives positive values and the
+\(y\)-axis gives negative ones. Each case therefore requires examining
+the function beyond its quadratic approximation.
 
-and here is the definition for the region in Case 2.
-\[
-D=\{(x,y)\mid h_1(y)\le x\le h_2(y),\ c\le y\le d\}
-\]
-
-This notation is really just a fancy way of saying we are going to use all the
-points, \((x,y)\), in which both of the coordinates satisfy the two given
-inequalities.
-
-The double integral for both of these cases are defined in terms of iterated
-integrals as follows.
-
-In Case 1 where \(D=\{(x,y)\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\}\) the
-integral is defined to be,
-\[
-\iint_D f(x,y)\,dA
-=
-\int_a^b \int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\,dx
-\]
-
-In Case 2 where \(D=\{(x,y)\mid h_1(y)\le x\le h_2(y),\ c\le y\le d\}\) the
-integral is defined to be,
-\[
-\iint_D f(x,y)\,dA
-=
-\int_c^d \int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\,dy
-\]
-
-
-
-
-\begin{example}
-Evaluate the double integral
-\[
-\iint_D (x^3+y^3)\,dx\,dy
-\]
-where \(D\) is the region bounded by the lines
-\[
-y=\frac{x}{2}, \qquad y=x, \qquad x=4.
-\]
-
-Equivalently, \(D\) is described by
-\[
-0\le x\le 4, \qquad \frac{x}{2}\le y\le x.
-\]
-\textbf{Solution:} 
-\begin{center}
-\begin{tikzpicture}[scale=0.9]
-
-    % Axes
-    \draw[->] (-0.5,0) -- (5.5,0) node[right] {$x$};
-    \draw[->] (0,-0.5) -- (0,5.5) node[above] {$y$};
-
-    % Shaded region
-    \fill[green!35] (0,0) -- (4,4) -- (4,2) -- cycle;
-
-    % Boundary lines
-    \draw[thick, red] (0,0) -- (5,5) node[above right] {$y=x$};
-    \draw[thick, blue] (0,0) -- (5,2.5) node[right] {$y=\frac{x}{2}$};
-    \draw[thick, orange] (4,0) -- (4,5) node[above] {$x=4$};
-
-    % Key points
-    \fill (0,0) circle (2pt) node[below left] {$(0,0)$};
-    \fill (4,4) circle (2pt) node[above right] {$(4,4)$};
-    \fill (4,2) circle (2pt) node[right] {$(4,2)$};
-
-\end{tikzpicture}
-\end{center}
-
-    \begin{align*}
-        \iint_D (x^3+y^3)dxdy&= \int_0^4\left(\int_{y=\frac{x}{2}}^{y=x}(x^3+y^3)dy\right)dx\\
-        &= \int_0^4 \left.\left(x^3y+\frac{y^4}{4}\right)\right|_{y=\frac{x}{2}}^{y=x}dx
-    \end{align*}
-\end{example}
-
-\begin{example}
-Find the area of the region bounded by the curves
-\[
-y=1, \qquad x=y^2, \qquad x+2y+1=0.
-\]
-
-\textbf{Solution.}
-
-The line $x+2y+1=0$ can be written as $x=-2y-1$. For \(-1 \le y \le 1\), the left boundary is
-\[
-x=-2y-1,
-\]
-
-and the right boundary is
-\[
-x=y^2.
-\]
-
-Therefore, the required area is
-\begin{align*}
-A&=\int_{-1}^{1}\left[y^2-(-2y-1)\right]\,dy\\
-&=\int_{-1}^{1}(y^2+2y+1)\,dy\\
-&=\int_{-1}^{1}(y+1)^2\,dy\\
-&=\int_{-1}^{1}(y+1)^2\,dy\\
-&=\left[\frac{(y+1)^3}{3}\right]_{-1}^{1}\\
-&=\boxed{\frac{8}{3}}  
-\end{align*}
-\begin{tikzpicture}[scale=1]
-
-    % Shaded bounded region
-    \fill[green!25]
-        plot[domain=-1:1,samples=100,smooth,variable=\y]
-            ({\y*\y},{\y})
-        --
-        plot[domain=1:-1,samples=100,smooth,variable=\y]
-            ({-2*\y-1},{\y})
-        -- cycle;
-
-    % Axes
-    \draw[->] (-4.5,0) -- (2.5,0) node[right] {$x$};
-    \draw[->] (0,-2) -- (0,2) node[above] {$y$};
-
-    % Curves
-    \draw[thick] (-4.2,1) -- (2.2,1) node[right] {$y=1$};
-
-    \draw[thick,domain=-1.4:1.4,samples=100,smooth,variable=\y]
-        plot ({\y*\y},{\y}) node[above right] {$x=y^2$};
-
-    \draw[thick,domain=-1.4:1.4,samples=100,smooth,variable=\y]
-        plot ({-2*\y-1},{\y}) node[left] {$x+2y+1=0$};
-
-    % Intersection points
-    \fill (-3,1) circle (1.5pt) node[above left] {$(-3,1)$};
-    \fill (1,1) circle (1.5pt) node[above right] {$(1,1)$};
-    \fill (1,-1) circle (1.5pt) node[below right] {$(1,-1)$};
-
-\end{tikzpicture}
-\end{example}
-
-
+\endgroup
