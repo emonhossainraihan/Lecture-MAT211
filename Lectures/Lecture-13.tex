@@ -1,382 +1,420 @@
 \newpage
 \section{Lecture-13}
-\subsection{Double Integrals}
-\begin{definition}
-    Assume $D\subseteq\mathbb R^2$ is bounded, and let $f(x,y)$ be bounded on $D$. Let $A$ be a rectangle containing $D$, and define $$\Tilde{f}(x,y)=\begin{cases}
-        f(x,y), & (x,y)\in D\\
-        0, & (x,y)\in A\setminus D
-    \end{cases}$$
-    then we redefine, 
-    $$
-    \iint_D f(x,y)dxdy=\iint_A \Tilde{f}(x,y)dxdy 
-    $$
-\end{definition}
-Properties of double integrals:
-\begin{enumerate}
-    \item if $f(x,y)$ is continuous on $D$ then the integral $\iint_D f(x,y)dxdy$ exists.
-    \item if $f(x,y)$ is ``almost" continuous then $f$ is integrable on $D$.
-    \item (Linearity) Assume $f,g$ are integrable on $D$, 
-    $$\iint_{D}\alpha f+\beta g=\alpha\iint_{D}f+\beta \iint_{D}g$$
-    \item (Monotonicity) If $f\leq g$ then
-    $$\iint_{D} f\leq \iint_{D} g$$
-    \item No formula for $\iint_{D} fg$
-    \item If $|f|$ is integrable and $$\left|\iint_{D}f\right|\leq \iint_{D}|f|$$
-    \item $$m\operatorname{Area}(D)\leq\iint_{D} f\leq M\operatorname{Area}(D)$$
-    \item if $f$ is continuous on $D$, and $D$ is connected then $$\iint_{D} f(x,y)dxdy=f(x_0,y_0)\operatorname{Area}(D)$$ 
-    \begin{proof}
-    $$m\leq\frac{\iint_{D} f}{\operatorname{Area}(D)}\leq M\stackrel{IVT}{\implies} \exists (x_0,y_0)\in D:f(x_0,y_0)=\frac{\iint_{D} f}{\operatorname{Area}(D)}$$
-    \end{proof}
-    \item (Additivity) if $D=D_1\cup D_2$ and $D_1\cap D_2=\emptyset$ or $D_1\cap D_2$ is of $0$ area, t hen, 
-    $$
-    \iint_{D} f=\iint_{D_1} f+\iint_{D_2} f
-    $$
-\end{enumerate}
-\begin{theorem}
-If \(f(x,y)\) is continuous on
+\subsection{Taylor Series and Local Extrema}
+
+\begingroup
+\colorlet{taylorblue}{blue!60!black}
+\colorlet{taylorgreen}{green!45!black}
+\colorlet{taylorred}{red!65!black}
+
+The total derivative gives the linear approximation to a function near a point.
+At an interior extremum, this linear term vanishes. The next term, a quadratic
+form built from the second partial derivatives, often tells us whether the
+function increases or decreases as we move away from the point.
+
+\subsubsection*{Taylor expansion in one variable}
+
+To approximate \(f(a+h)\), choose a polynomial
+\(P_m(h)=c_0+c_1h+\cdots+c_mh^m\) whose value and first \(m\) derivatives
+at \(h=0\) agree with those of \(f(a+h)\).
+Since \(P_m^{(j)}(0)=j!c_j\), matching the derivatives gives
+\(c_j=f^{(j)}(a)/j!\).
+
+\begin{theorem}[Taylor's theorem in one variable]
+Suppose \(f\) is \(C^{m+1}\) on an open interval containing the segment from
+\(a\) to \(a+h\), where \(h\ne 0\). There is a point \(\xi\) between \(a\)
+and \(a+h\) such that
 \[
-D=[a,b]\times[c,d],
+    f(a+h)=
+    \underbrace{\sum_{j=0}^{m}\frac{f^{(j)}(a)}{j!}h^j}_{P_m(h)}
+    +\underbrace{\frac{f^{(m+1)}(\xi)}{(m+1)!}h^{m+1}}_{R_m(h)}.
 \]
-then
-\[
-\iint_D f(x,y)\,dA
-=
-\int_a^b \int_c^d f(x,y)\,dy\,dx
-=
-\int_c^d \int_a^b f(x,y)\,dx\,dy.
-\]
-These integrals are called \emph{iterated integrals}.
 \end{theorem}
-\begin{example}
-    $f(x,y)=xy$ where $D=[1,2]\times\left[\frac\pi4,\frac\pi3\right]$
-    \begin{align*}
-        \iint_D xy dxdy &= \int_1^2 \left(\int_{y=\frac\pi3}^{y=\frac\pi4} xy dy\right)dx\\
-        &= \int_1^2 \left( \left.x\frac{y^2}{2}\right|_{y=\frac\pi3}^{y=\frac\pi4}\right)\\
-        &= \frac12\left[\left(\frac\pi3\right)^2-\left(\frac\pi4\right)^2\right]\int_1^2 xdx\\
-        &= \frac12 \left(\frac{\pi^2}{9}-\frac{\pi^2}{16}\right)\left.\frac{x^2}{2}\right|_1^2
-    \end{align*}
-\end{example}
-\begin{example}
-    A standard counterexample (showing that Fubini's theorem can fail when the hypotheses are not satisfied) is the function
-\[
-f(x,y)=
-\begin{cases}
-\dfrac{x^2-y^2}{(x^2+y^2)^2}, & (x,y)\ne(0,0),\\[6pt]
-0, & (0,0),
-\end{cases}
-\]
-defined on the square \([-1,1]\times[-1,1]\).
 
-This function is not continuous at \((0,0)\).
+The infinite sum with these coefficients is the \emph{Taylor series} about
+\(a\), called the \emph{Maclaurin series} when \(a=0\). At a given \(h\),
+the series represents \(f(a+h)\) exactly when \(R_m(h)\to 0\) as
+\(m\to\infty\). For a smooth function, the equality still requires this
+convergence check.
 
-For fixed \(x\ne 0\),
+\begin{example}[Maclaurin expansion of the exponential]
+Every derivative of \(e^x\) equals \(e^x\), so at \(0\) every derivative
+has value \(1\). For fixed \(x\), the remainder is bounded in magnitude by
+\(e^{|x|}|x|^{m+1}/(m+1)!\), which tends to zero. Hence
 \[
-\int_{-1}^1 f(x,y)\,dy
-=
-\int_{-1}^1 \frac{x^2-y^2}{(x^2+y^2)^2}\,dy
-=
-\left[\frac{y}{x^2+y^2}\right]_{-1}^{1}
-=
-\frac{2}{1+x^2}.
+    e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots .
 \]
-Therefore,
-\[
-\int_{-1}^1\left(\int_{-1}^1 f(x,y)\,dy\right)dx
-=
-\int_{-1}^1 \frac{2}{1+x^2}\,dx
-=
-\pi.
-\]
-
-On the other hand, for fixed \(y\ne 0\),
-\[
-\int_{-1}^1 f(x,y)\,dx
-=
-\int_{-1}^1 \frac{x^2-y^2}{(x^2+y^2)^2}\,dx
-=
-\left[-\frac{x}{x^2+y^2}\right]_{-1}^{1}
-=
--\frac{2}{1+y^2}.
-\]
-Hence,
-\[
-\int_{-1}^1\left(\int_{-1}^1 f(x,y)\,dx\right)dy
-=
-\int_{-1}^1 -\frac{2}{1+y^2}\,dy
-=
--\pi.
-\]
-
-Thus,
-\[
-\int_{-1}^1 \int_{-1}^1 f(x,y)\,dy\,dx = \pi,
-\qquad
-\int_{-1}^1 \int_{-1}^1 f(x,y)\,dx\,dy = -\pi.
-\]
-
-So the two iterated integrals are different.
+The tangent line is \(P_1(x)=1+x\), and the quadratic approximation is
+\(P_2(x)=1+x+x^2/2\). At \(x=0.2\), these give \(1.2\) and \(1.22\),
+respectively, compared with \(e^{0.2}\approx 1.221403\).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=.76\linewidth,height=5.3cm,axis lines=middle,
+    xmin=-1.5,xmax=1.5,ymin=-.55,ymax=4.6,xlabel={\(x\)},ylabel={\(y\)},
+    xtick={-1,-.5,.5,1},ytick={1,2,3,4},
+    grid=major,grid style={gray!15},domain=-1.4:1.4,samples=80,
+    legend style={at={(.04,.96)},anchor=north west,draw=none,font=\small}
+]
+    \addplot[taylorblue,very thick]{exp(x)};
+    \addlegendentry{\(e^x\)}
+    \addplot[taylorred,thick,dashed]{1+x};
+    \addlegendentry{\(P_1(x)\)}
+    \addplot[taylorgreen,thick,dashdotted]{1+x+x^2/2};
+    \addlegendentry{\(P_2(x)\)}
+    \addplot[taylorblue,only marks,mark=*,forget plot] coordinates {(0,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
 \end{example}
 
+\newpage
+\subsubsection*{Taylor expansion as a translation operator}
+
+A shift acts on the whole function. Let \(T_a\) be the translation operator
+and \(D_x\) the differentiation operator, defined by
+\[
+    (T_af)(x)=f(x+a),\qquad D_x=\frac{\mathrm d}{\mathrm dx}.
+\]
+Both are linear operators. For a small displacement \(\varepsilon\),
+differentiability gives
+\[
+    (T_\varepsilon f)(x)=f(x)+\varepsilon D_xf(x)+o(\varepsilon).
+\]
+Thus the first-order approximation to a short translation is
+\(I+\varepsilon D_x\), where \(I\) is the identity operator. This is why
+\(D_x\) is called the \emph{generator} of translations.
+
+A shift by \(a\) is exactly \(N\) successive shifts by \(a/N\), so
+\(T_a=(T_{a/N})^N\).
 
 \begin{center}
-\begin{tikzpicture}[scale=1.0, >=Stealth, every node/.style={font=\small}]
-
-% ===================== Case 1 =====================
-\begin{scope}[xshift=0cm, yshift=0cm]
-    \node at (2.7,5.0) {Case 1};
-
-    % Axes
-    \draw[->] (0,0) -- (5.2,0) node[right] {$x$};
-    \draw[->] (0,0) -- (0,4.3) node[above] {$y$};
-
-    % Vertical dashed lines
-    \draw[dashed] (1,0) -- (1,3.0);
-    \draw[dashed] (4.2,0) -- (4.2,2.1);
-    \node[below] at (1,0) {$a$};
-    \node[below] at (4.2,0) {$b$};
-
-    % Shaded region
-    \fill[green!35]
-        plot[smooth] coordinates {
-            (1,3.0) (1.5,2.8) (2.0,2.9) (2.8,3.9) (3.5,3.3) (4.2,2.1)
-        }
-        --
-        plot[smooth] coordinates {
-            (4.2,2.1) (3.6,1.8) (2.8,1.7) (2.0,1.7) (1.4,1.9) (1,2.2)
-        }
-        -- cycle;
-
-    % Top and bottom curves
-    \draw[red, thick]
-        plot[smooth] coordinates {
-            (1,3.0) (1.5,2.8) (2.0,2.9) (2.8,3.9) (3.5,3.3) (4.2,2.1)
-        };
-
-    \draw[blue, thick]
-        plot[smooth] coordinates {
-            (1,2.2) (1.4,1.9) (2.0,1.7) (2.8,1.7) (3.6,1.8) (4.2,2.1)
-        };
-
-    % Labels
-    \node at (2.15,3.65) {$y=g_2(x)$};
-    \node at (3.1,1.45) {$y=g_1(x)$};
-\end{scope}
-
-% ===================== Case 2 =====================
-\begin{scope}[xshift=8.0cm, yshift=-0.1cm]
-    \node at (1.8,5.0) {Case 2};
-
-    % Axes
-    \draw[->] (-0.8,0) -- (3.7,0) node[right] {$x$};
-    \draw[->] (0,0) -- (0,4.9) node[above] {$y$};
-
-    % Dashed horizontal lines
-    \draw[dashed] (0,4.0) -- (0.75,4.0);
-    \draw[dashed] (0,1.0) -- (0.95,1.0);
-
-    % Labels on y-axis
-    \node[left] at (0,4.0) {$d$};
-    \node[left] at (0,1.5) {$c$};
-
-    % --- Filled region ---
-    % Go along left boundary from top to bottom,
-    % then bottom segment,
-    % then right boundary from bottom to top,
-    % then top segment back to the start.
-    \fill[green!35]
-        plot[smooth] coordinates {
-            (0.75,4.0)
-            (0.60,3.4)
-            (0.55,2.6)
-            (0.65,1.8)
-            (0.90,1.0)
-        }
-        --
-        (1.75,1.0)
-        plot[smooth] coordinates {
-            (1.75,1.0)
-            (2.35,1.4)
-            (2.60,2.3)
-            (2.45,3.2)
-            (2.05,3.8)
-            (1.55,4.0)
-        }
-        --
-        (0.75,4.0)
-        -- cycle;
-
-    % Left boundary x = h_1(y)
-    \draw[blue, thick]
-        plot[smooth] coordinates {
-            (0.75,4.0)
-            (0.60,3.4)
-            (0.55,2.6)
-            (0.65,1.8)
-            (0.90,1.0)
-        };
-
-    % Right boundary x = h_2(y)
-    \draw[red, thick]
-        plot[smooth] coordinates {
-            (1.75,1.0)
-            (2.35,1.4)
-            (2.60,2.3)
-            (2.45,3.2)
-            (2.05,3.8)
-            (1.55,4.0)
-        };
-
-    % Top and bottom boundary segments
-    \draw[green!50!black, thick] (0.75,4.0) -- (1.55,4.0);
-    \draw[green!50!black, thick] (0.90,1.0) -- (1.75,1.0);
-
-    % Curve labels
-    \node at (2.2,3.7) {$x=h_2(y)$};
-    \node at (0.95,1.7) {$x=h_1(y)$};
-\end{scope}
-
+\begin{tikzpicture}[>=Stealth,font=\small]
+    \draw[->,gray!75] (-.5,0)--(9.6,0);
+    \foreach \i in {0,...,6} {
+        \fill[taylorblue] ({1.45*\i},0) circle (1.65pt);
+    }
+    \foreach \i in {0,...,5} {
+        \draw[->,taylorblue,thick] ({1.45*\i+.07},.07)
+            to[bend left=28] ({1.45*(\i+1)-.07},.07);
+    }
+    \node[below] at (0,0) {\(x\)};
+    \node[below] at (1.45,0) {\(x+a/N\)};
+    \node[below] at (4.35,0) {\(\cdots\)};
+    \node[below] at (8.7,0) {\(x+a\)};
+    \draw[<->,gray!75] (0,-.7)--node[below] {\(a\)} (8.7,-.7);
 \end{tikzpicture}
 \end{center}
 
-\vspace{0.5em}
-
-We will often use \emph{set builder notation} to describe these regions. Here is
-the definition for the region in Case 1:
+Replacing each short shift by its first-order approximation suggests
 \[
-D=\{(x,y)\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\}
+    f(x+a)=\lim_{N\to\infty}
+    \left[\left(I+\frac{a}{N}D_x\right)^N f\right](x)
+    =\bigl(e^{aD_x}f\bigr)(x).
+\]
+In the binomial expansion, the coefficient of \(D_x^j\) is
+\(\binom Nj(a/N)^j\), which tends to \(a^j/j!\) for each fixed \(j\).
+For polynomials the limit is exact because only finitely many derivatives
+survive. For a Taylor series that converges absolutely to \(f(x+a)\),
+the bound \(\binom Nj/N^j\le 1/j!\) also lets us pass to the limit in
+the sum. In either case, the operator exponential gives
+\[
+    \bigl(e^{aD_x}f\bigr)(x)
+    =f(x)+af'(x)+\frac{a^2}{2!}f''(x)+\cdots .
 \]
 
-and here is the definition for the region in Case 2.
+In two variables, the first-order change from a displacement \((h,k)\) is
 \[
-D=\{(x,y)\mid h_1(y)\le x\le h_2(y),\ c\le y\le d\}
+    f(x+h,y+k)
+    =f(x,y)+hf_x(x,y)+kf_y(x,y)+o\bigl(\sqrt{h^2+k^2}\bigr).
 \]
-
-This notation is really just a fancy way of saying we are going to use all the
-points, \((x,y)\), in which both of the coordinates satisfy the two given
-inequalities.
-
-The double integral for both of these cases are defined in terms of iterated
-integrals as follows.
-
-In Case 1 where \(D=\{(x,y)\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\}\) the
-integral is defined to be,
+For a fixed translation by \((a,b)\), the generator is
+\(L=a\partial_x+b\partial_y\), where \(\partial_x=\partial/\partial x\)
+and \(\partial_y=\partial/\partial y\). Apply the one-variable argument
+to \(t\mapsto f(x+ta,y+tb)\) and evaluate at \(t=1\). When its Taylor
+series converges to the translated value, this gives
 \[
-\iint_D f(x,y)\,dA
-=
-\int_a^b \int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\,dx
+\begin{aligned}
+    f(x+a,y+b)
+    &=\bigl(e^{a\partial_x+b\partial_y}f\bigr)(x,y)\\
+    &=\left[\left(I+a\partial_x+b\partial_y
+       +\frac{1}{2!}
+        (a^2\partial_x^2+2ab\,\partial_x\partial_y+b^2\partial_y^2)
+       +\cdots\right)f\right](x,y).
+\end{aligned}
 \]
+The mixed term in \(L^2\) comes from the two products
+\(ab\,\partial_x\partial_y\) and \(ab\,\partial_y\partial_x\).
+For \(C^2\) functions the mixed partials agree, giving \(2abf_{xy}\)
+when the operator acts on \(f\).
 
-In Case 2 where \(D=\{(x,y)\mid h_1(y)\le x\le h_2(y),\ c\le y\le d\}\) the
-integral is defined to be,
+{\small\noindent Operator approach adapted from M.~Strochyk's answer in
+\emph{Derivation of multivariable Taylor series} on Mathematics Stack Exchange.\par
+\noindent\url{https://math.stackexchange.com/a/3127907/803654}\par}
+
+\subsubsection*{Taylor expansion in several variables}
+
+Let \(f\) be a scalar function on an open subset of \(\R^n\), let
+\(\mathbf p\) be a point in its domain, and let \(\mathbf h\) be a small
+displacement. Restrict \(f\) to the line segment from \(\mathbf p\)
+to \(\mathbf p+\mathbf h\) by defining
 \[
-\iint_D f(x,y)\,dA
-=
-\int_c^d \int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\,dy
+    g(t)=f(\mathbf p+t\mathbf h),\qquad 0\le t\le 1.
 \]
-
-
-
-
-\begin{example}
-Evaluate the double integral
+The chain rule gives \(g'(t)=\nabla f(\mathbf p+t\mathbf h)\cdot\mathbf h\).
+For two variables, write \(\mathbf p=(x_0,y_0)\) and
+\(\mathbf h=(h,k)\). By the chain rule again,
 \[
-\iint_D (x^3+y^3)\,dx\,dy
+    g''(t)=h^2f_{xx}+2hkf_{xy}+k^2f_{yy},
 \]
-where \(D\) is the region bounded by the lines
-\[
-y=\frac{x}{2}, \qquad y=x, \qquad x=4.
-\]
+with the derivatives evaluated at \((x_0+th,y_0+tk)\). This is the same
+expression we obtained by squaring the translation generator.
 
-Equivalently, \(D\) is described by
+In \(n\) variables the matrix of second partial derivatives is the
+\emph{Hessian}
 \[
-0\le x\le 4, \qquad \frac{x}{2}\le y\le x.
+    H_f(\mathbf x)
+    =\left(\frac{\partial^2 f}{\partial x_i\partial x_j}(\mathbf x)\right)_{i,j=1}^n .
 \]
-\textbf{Solution:} 
+It is symmetric for \(C^2\) functions, and the chain rule gives
+\(g''(t)=\mathbf h^{\mathsf T}H_f(\mathbf p+t\mathbf h)\mathbf h\).
+
+\begin{theorem}[Second-order Taylor expansion]
+If \(f\) is \(C^2\) near \(\mathbf p\), then as \(\mathbf h\to\mathbf 0\),
+\[
+\begin{aligned}
+    f(\mathbf p+\mathbf h)
+    &= f(\mathbf p)+\nabla f(\mathbf p)\cdot\mathbf h
+      +\tfrac12\mathbf h^{\mathsf T}H_f(\mathbf p)\mathbf h
+      +o\bigl(\lVert\mathbf h\rVert^2\bigr).
+\end{aligned}
+\]
+In two variables the quadratic term is
+\(\tfrac12\bigl(f_{xx}(\mathbf p)h^2+2f_{xy}(\mathbf p)hk+f_{yy}(\mathbf p)k^2\bigr)\).
+\end{theorem}
+
+\begin{proof}
+Taylor's theorem applied to \(g\) gives
+\(g(1)=g(0)+g'(0)+\tfrac12 g''(\theta)\) for some \(0<\theta<1\).
+Replacing \(H_f(\mathbf p+\theta\mathbf h)\) by \(H_f(\mathbf p)\)
+therefore leaves the remainder
+\[
+    R_2(\mathbf h)
+    =\tfrac12\mathbf h^{\mathsf T}
+        \bigl(H_f(\mathbf p+\theta\mathbf h)-H_f(\mathbf p)\bigr)\mathbf h .
+\]
+The matrix entries tend to zero by continuity. Since
+\(\lvert h_i h_j\rvert\le\lVert\mathbf h\rVert^2\), the ratio
+\(R_2(\mathbf h)/\lVert\mathbf h\rVert^2\) tends to zero as
+\(\mathbf h\to\mathbf 0\).
+\end{proof}
+
+The same line-segment argument gives higher-order approximations.
+For fixed \(\mathbf h\), write
+\(\mathcal D_{\mathbf h}=\sum_{i=1}^n h_i\,\partial/\partial x_i\).
+Since \(g^{(j)}(t)=\mathcal D_{\mathbf h}^{\,j}f(\mathbf p+t\mathbf h)\),
+Taylor's theorem for \(C^{m+1}\) functions gives
+\[
+    f(\mathbf p+\mathbf h)
+    =\sum_{j=0}^{m}\frac{\mathcal D_{\mathbf h}^{\,j}f(\mathbf p)}{j!}
+    +\frac{\mathcal D_{\mathbf h}^{\,m+1}f(\mathbf p+\theta\mathbf h)}{(m+1)!},
+    \qquad 0<\theta<1.
+\]
+Here \(\mathcal D_{\mathbf h}^{\,0}f=f\). Each application contributes
+one power of the displacement components.
+
+\begin{example}[Expanding \(e^x\cos y\) at the origin]
+The first and second partial derivatives are
+\[
+\begin{aligned}
+    f_x&=e^x\cos y,& f_y&=-e^x\sin y,\\
+    f_{xx}&=e^x\cos y,& f_{xy}&=-e^x\sin y,& f_{yy}&=-e^x\cos y .
+\end{aligned}
+\]
+At the origin, \(f=1\), \(\nabla f=(1,0)\), and the Hessian has diagonal
+entries \(1,-1\) and mixed entry \(0\). Thus
+\[
+    e^x\cos y=1+x+\frac{x^2-y^2}{2}+o(x^2+y^2).
+\]
+Multiplying the Maclaurin series for \(e^x\) and \(\cos y\) and retaining
+terms of total degree at most two gives the same polynomial.
+\end{example}
+
+\begin{example}[Expanding \(x^2y\) about \((1,2)\)]
+At \((1,2)\), the function has value \(2\), gradient \((4,1)\), and second
+partials \(f_{xx}=4\), \(f_{xy}=2\), \(f_{yy}=0\). Its quadratic
+approximation is \(2+4h+k+2h^2+2hk\). Direct expansion gives
+\[
+    (1+h)^2(2+k)=2+4h+k+2h^2+2hk+h^2k.
+\]
+The exact remainder is \(h^2k\). Since
+\(\lvert h^2k\rvert/(h^2+k^2)\le |k|\to 0\), the remainder is of smaller
+order than the quadratic scale. The \(2hk\) term captures an effect of
+changing both variables that disappears on either coordinate axis in
+the displacement plane.
+\end{example}
+
+\subsubsection*{Critical points and the Hessian}
+
+A local minimum at \(\mathbf p\) means \(f(\mathbf p)\le f(\mathbf x)\)
+for all \(\mathbf x\) sufficiently close to \(\mathbf p\). A local maximum
+reverses the inequality. The extremum is \emph{strict} if the inequality
+is strict for every nearby \(\mathbf x\ne\mathbf p\).
+At a differentiable interior extremum the restriction to each coordinate
+line has derivative zero, so \(\nabla f(\mathbf p)=\mathbf 0\). We
+call any point with zero gradient a \emph{critical point}. It is a
+saddle point if every neighborhood contains values both above and below
+\(f(\mathbf p)\).
+
+At a critical point the linear term drops out. Put
+\(Q(\mathbf h)=\mathbf h^{\mathsf T}H_f(\mathbf p)\mathbf h\). Then
+\[
+    f(\mathbf p+\mathbf h)-f(\mathbf p)
+    =\tfrac12 Q(\mathbf h)+R_2(\mathbf h),\qquad
+    \frac{R_2(\mathbf h)}{\lVert\mathbf h\rVert^2}\longrightarrow 0.
+\]
+In one variable, \(Q(h)=f''(p)h^2\), which recovers the usual second
+derivative test. In several variables, the sign can depend on the
+direction of \(\mathbf h\).
+
+\begin{theorem}[Second derivative test in \(n\) variables]
+Let \(f\) be \(C^2\) near a critical point \(\mathbf p\).
+If \(Q\) is positive for every nonzero \(\mathbf h\), then
+\(\mathbf p\) is a strict local minimum. If \(Q\) is negative for every
+nonzero \(\mathbf h\), then it is a strict local maximum. If \(Q\) takes
+both signs, then \(\mathbf p\) is a saddle point.
+\end{theorem}
+
+\begin{proof}
+If \(Q\) is positive definite, its minimum \(\mu\) on the unit sphere
+is positive by compactness. Since \(Q\) is quadratic,
+\(Q(\mathbf h)\ge\mu\lVert\mathbf h\rVert^2\). For sufficiently small
+nonzero \(\mathbf h\) we have
+\(\lvert R_2(\mathbf h)\rvert\le\tfrac\mu4\lVert\mathbf h\rVert^2\).
+It follows that
+\[
+    f(\mathbf p+\mathbf h)-f(\mathbf p)
+    \ge \frac{\mu}{4}\lVert\mathbf h\rVert^2>0.
+\]
+Applying this argument to \(-f\) proves the maximum case.
+If \(Q\) is indefinite, choose unit vectors \(\mathbf v_+\) and
+\(\mathbf v_-\) where \(Q\) has opposite signs. Along
+\(\mathbf h=t\mathbf v_\pm\), the change has leading term
+\(\tfrac12t^2 Q(\mathbf v_\pm)\), so the two signs occur arbitrarily
+close to the critical point.
+\end{proof}
+
+In orthonormal eigenvector coordinates \(u_1,\ldots,u_n\) for the
+symmetric Hessian, \(Q=\sum_i\lambda_i u_i^2\).
+The eigenvalues \(\lambda_i\) give its sign in the corresponding
+directions. In higher dimensions their product, the determinant, can
+agree for Hessians with different sign patterns.
+
+\subsubsection*{The determinant test in two variables}
+
+Write \(A=f_{xx}(\mathbf p)\), \(B=f_{xy}(\mathbf p)\), and
+\(C=f_{yy}(\mathbf p)\). The Hessian determinant is \(D=AC-B^2\),
+and \(Q(h,k)=Ah^2+2Bhk+Ck^2\). When \(A\ne 0\), completing the square
+gives
+\[
+    Q(h,k)=A\left(h+\frac BA k\right)^2+\frac{D}{A}k^2.
+\]
+If \(D>0\), then \(A\ne 0\) and both coefficients have the sign of \(A\).
+If \(D<0\) and \(A\ne 0\), the directions \(k=0\) and \(h=-Bk/A\)
+have opposite signs. If \(D<0\) and \(A=0\), then \(B\ne 0\) and
+\(Q(h,1)=2Bh+C\) takes both signs as \(h\) varies.
+
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+    \textbf{Condition} & \textbf{Quadratic form} & \textbf{Conclusion}\\
+    \hline
+    \(D>0,\ A>0\) & Positive definite & Strict local minimum\\
+    \(D>0,\ A<0\) & Negative definite & Strict local maximum\\
+    \(D<0\)       & Indefinite & Saddle point\\
+    \(D=0\)       & Zero in a nonzero direction & Test inconclusive
+\end{tabular}
+\end{center}
 
-    % Axes
-    \draw[->] (-0.5,0) -- (5.5,0) node[right] {$x$};
-    \draw[->] (0,-0.5) -- (0,5.5) node[above] {$y$};
+Another way to see where \(D\) comes from is to set \(s=h/k\) for
+\(k\ne 0\). Then \(Q(h,k)=k^2(As^2+2Bs+C)\), whose quadratic
+discriminant for \(A\ne 0\) is \(-4D\). The omitted direction \(k=0\)
+has sign determined by \(Ah^2\).
 
-    % Shaded region
-    \fill[green!35] (0,0) -- (4,4) -- (4,2) -- cycle;
+\subsubsection*{Classifying critical points}
 
-    % Boundary lines
-    \draw[thick, red] (0,0) -- (5,5) node[above right] {$y=x$};
-    \draw[thick, blue] (0,0) -- (5,2.5) node[right] {$y=\frac{x}{2}$};
-    \draw[thick, orange] (4,0) -- (4,5) node[above] {$x=4$};
+\begin{example}[Strict local minimum]
+For \(f(x,y)=x^2+xy+y^2\), the equations \(2x+y=0\) and \(x+2y=0\)
+give the only critical point \((0,0)\).
+Here \(A=2\), \(B=1\), \(C=2\), and \(D=3>0\). Since \(A>0\),
+the origin is a strict local minimum. Completing the square gives
+\(f(x,y)=(x+y/2)^2+3y^2/4\).
+\end{example}
 
-    % Key points
-    \fill (0,0) circle (2pt) node[below left] {$(0,0)$};
-    \fill (4,4) circle (2pt) node[above right] {$(4,4)$};
-    \fill (4,2) circle (2pt) node[right] {$(4,2)$};
+\begin{example}[Strict local maximum]
+For \(f(x,y)=4-x^2+xy-2y^2\), solving \(-2x+y=0\) and \(x-4y=0\)
+gives \((0,0)\). Here \(A=-2\), \(B=1\), \(C=-4\), and \(D=7>0\).
+Since \(A<0\), the origin is a strict local maximum. In fact,
+\(f(x,y)-4=-(x-y/2)^2-7y^2/4\).
+\end{example}
 
+\begin{example}[Saddle point]
+For \(f(x,y)=x^2+4xy+y^2\), solving \(2x+4y=0\) and \(4x+2y=0\)
+gives \((0,0)\). Even though \(A=C=2>0\), the mixed partial \(B=4\)
+gives \(D=-12<0\). Along either coordinate axis the function is
+positive away from the origin. Along the diagonals we find
+\[
+    f(t,t)=6t^2>0,\qquad f(t,-t)=-2t^2<0 \qquad (t\ne 0).
+\]
+These two directions display the saddle.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}
+\pgfplotsset{taylor surface/.style={
+    width=.29\linewidth,height=3.5cm,scale only axis,axis lines=none,
+    view={-22}{31},domain=-1:1,y domain=-1:1,samples=15,samples y=15,
+    title style={font=\small},z buffer=sort
+}}
+\begin{axis}[taylor surface,name=taylorMinimum,title={Minimum},
+    colormap={taylorMin}{color(0cm)=(taylorgreen!26);color(1cm)=(taylorgreen)}]
+    \addplot3[surf,shader=faceted interp,faceted color=black!22]{x^2+x*y+y^2};
+    \addplot3[only marks,mark=*,mark size=1.7pt,mark options={draw=black,fill=white}] coordinates {(0,0,0)};
+\end{axis}
+\begin{axis}[taylor surface,name=taylorMaximum,at={(taylorMinimum.east)},
+    anchor=west,xshift=.26cm,title={Maximum},
+    colormap={taylorMax}{color(0cm)=(taylorblue!26);color(1cm)=(taylorblue)}]
+    \addplot3[surf,shader=faceted interp,faceted color=black!22]{4-x^2+x*y-2*y^2};
+    \addplot3[only marks,mark=*,mark size=1.7pt,mark options={draw=black,fill=white}] coordinates {(0,0,4)};
+\end{axis}
+\begin{axis}[taylor surface,at={(taylorMaximum.east)},anchor=west,
+    xshift=.26cm,title={Saddle},
+    colormap={taylorSad}{color(0cm)=(taylorred!26);color(1cm)=(taylorred)}]
+    \addplot3[surf,shader=faceted interp,faceted color=black!22]{x^2+4*x*y+y^2};
+    \addplot3[only marks,mark=*,mark size=1.7pt,mark options={draw=black,fill=white}] coordinates {(0,0,0)};
+\end{axis}
 \end{tikzpicture}
 \end{center}
 
-    \begin{align*}
-        \iint_D (x^3+y^3)dxdy&= \int_0^4\left(\int_{y=\frac{x}{2}}^{y=x}(x^3+y^3)dy\right)dx\\
-        &= \int_0^4 \left.\left(x^3y+\frac{y^4}{4}\right)\right|_{y=\frac{x}{2}}^{y=x}dx
-    \end{align*}
-\end{example}
+\subsubsection*{When the determinant is zero}
 
-\begin{example}
-Find the area of the region bounded by the curves
+When \(D=0\), the Hessian is singular, so its quadratic form vanishes
+along at least one nonzero direction. Higher-order terms can decide the
+classification. The following functions all have zero Hessian at the
+origin, with different classifications.
 \[
-y=1, \qquad x=y^2, \qquad x+2y+1=0.
+\begin{array}{ll}
+    x^4+y^4    & \text{strict local minimum},\\
+    -x^4-y^4   & \text{strict local maximum},\\
+    x^4-y^4    & \text{saddle point}.
+\end{array}
 \]
+For the last function, the \(x\)-axis gives positive values and the
+\(y\)-axis gives negative ones. Each case therefore requires examining
+the function beyond its quadratic approximation.
 
-\textbf{Solution.}
-
-The line $x+2y+1=0$ can be written as $x=-2y-1$. For \(-1 \le y \le 1\), the left boundary is
-\[
-x=-2y-1,
-\]
-
-and the right boundary is
-\[
-x=y^2.
-\]
-
-Therefore, the required area is
-\begin{align*}
-A&=\int_{-1}^{1}\left[y^2-(-2y-1)\right]\,dy\\
-&=\int_{-1}^{1}(y^2+2y+1)\,dy\\
-&=\int_{-1}^{1}(y+1)^2\,dy\\
-&=\int_{-1}^{1}(y+1)^2\,dy\\
-&=\left[\frac{(y+1)^3}{3}\right]_{-1}^{1}\\
-&=\boxed{\frac{8}{3}}  
-\end{align*}
-\begin{tikzpicture}[scale=1]
-
-    % Shaded bounded region
-    \fill[green!25]
-        plot[domain=-1:1,samples=100,smooth,variable=\y]
-            ({\y*\y},{\y})
-        --
-        plot[domain=1:-1,samples=100,smooth,variable=\y]
-            ({-2*\y-1},{\y})
-        -- cycle;
-
-    % Axes
-    \draw[->] (-4.5,0) -- (2.5,0) node[right] {$x$};
-    \draw[->] (0,-2) -- (0,2) node[above] {$y$};
-
-    % Curves
-    \draw[thick] (-4.2,1) -- (2.2,1) node[right] {$y=1$};
-
-    \draw[thick,domain=-1.4:1.4,samples=100,smooth,variable=\y]
-        plot ({\y*\y},{\y}) node[above right] {$x=y^2$};
-
-    \draw[thick,domain=-1.4:1.4,samples=100,smooth,variable=\y]
-        plot ({-2*\y-1},{\y}) node[left] {$x+2y+1=0$};
-
-    % Intersection points
-    \fill (-3,1) circle (1.5pt) node[above left] {$(-3,1)$};
-    \fill (1,1) circle (1.5pt) node[above right] {$(1,1)$};
-    \fill (1,-1) circle (1.5pt) node[below right] {$(1,-1)$};
-
-\end{tikzpicture}
-\end{example}
-
-
+\smallskip
+{\small\noindent The source handout credits \emph{Multivariable Calculus 16:
+Taylor's Theorem} by The Bright Side of Mathematics for its treatment of
+Taylor approximation.\par}
+\endgroup

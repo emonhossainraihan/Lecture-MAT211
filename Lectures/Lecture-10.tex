@@ -319,36 +319,208 @@ Find all the partial derivatives of $G\circ F$ at $(u,v)=(1,1)$.
 \end{example}
 
 \begin{example}
-Given that,
-\begin{align*}
-F:\mathbb{R}^2&\to\mathbb{R}^2\\
-\begin{pmatrix}
-u\\
-v
-\end{pmatrix}&\mapsto
-\begin{pmatrix}
-u^2+v\\
-uv
-\end{pmatrix}
-\end{align*}
-and,
-\begin{align*}
-G:\mathbb{R}^2&\to\mathbb{R}^2\\
-\begin{pmatrix}
-x\\
-y
-\end{pmatrix}
-&\mapsto
-\begin{pmatrix}
-x+y\\
-x-y
-\end{pmatrix}
-\end{align*}
-Find $\left. D(G\circ F)\right|_{\vec{x}=(1,1)^T}$. 
-Check the partial derivatives $\frac{\partial}{\partial u}$
-and $\frac{\partial}{\partial v}$ for the component
-functions are nothing but the entries of the $D(G\circ F)$.
+Let \(F,G:\mathbb{R}^2\to\mathbb{R}^2\) be given by
+\[
+F\!\begin{pmatrix}u\\v\end{pmatrix}
+=
+\begin{pmatrix}u^2+v\\uv\end{pmatrix},
+\qquad
+G\!\begin{pmatrix}x\\y\end{pmatrix}
+=
+\begin{pmatrix}x+y\\x-y\end{pmatrix}.
+\]
+Find \(D(G\circ F)(1,1)\). Check by direct differentiation that
+the \(u\)- and \(v\)-partials of the two component functions of
+\(G\circ F\) give the entries of this matrix.
 \end{example}
+
+\noindent\textbf{Solution.}
+Write \(H=G\circ F\). The map \(F\) takes the inputs \(u,v\) and
+produces \(x,y\). The map \(G\) then uses \(x,y\) to produce the two
+outputs \(H_1,H_2\).
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node (input) at (0,0)
+    {\(\begin{pmatrix}u\\v\end{pmatrix}\)};
+  \node (middle) at (4,0)
+    {\(\begin{pmatrix}x\\y\end{pmatrix}\)};
+  \node (output) at (8,0)
+    {\(\begin{pmatrix}H_1\\H_2\end{pmatrix}\)};
+  \draw[->] (input) -- node[above] {\(F\)} (middle);
+  \draw[->] (middle) -- node[above] {\(G\)} (output);
+  \node[below=5pt] at (input.south) {\small Inputs};
+  \node[below=5pt] at (middle.south) {\small Intermediate variables};
+  \node[below=5pt] at (output.south) {\small Outputs};
+\end{tikzpicture}
+\end{center}
+Here \(x=u^2+v\) and \(y=uv\). The first component of \(G\) adds
+these values and the second subtracts them. Thus
+\begin{align*}
+H_1(u,v)&=G_1(u^2+v,uv)=u^2+v+uv,\\
+H_2(u,v)&=G_2(u^2+v,uv)=u^2+v-uv.
+\end{align*}
+For example, changing \(v\) can change both \(x\) and \(y\).
+To find how \(H_2=x-y\) changes, we must account for both paths
+from \(v\) to that output.
+
+\medskip
+\noindent\textbf{Read the paths in each tree.}
+Draw one tree for each output. Label the upper edges with partial
+derivatives of \(G_i\) and the lower edges with partial derivatives
+of \(x\) or \(y\). At \((u,v)=(1,1)\), the intermediate point is
+\((x,y)=F(1,1)=(2,1)\), and the lower labels are
+\[
+\frac{\partial x}{\partial u}=2u=2,\qquad \frac{\partial x}{\partial v}=1,\qquad \frac{\partial y}{\partial u}=v=1,\qquad \frac{\partial y}{\partial v}=u=1.
+\]
+The upper labels come from \(G_1=x+y\) and \(G_2=x-y\).
+
+\begin{center}
+\begin{tikzpicture}[
+  tree node/.style={inner sep=2pt},
+  edge weight/.style={fill=white,inner sep=1.5pt,font=\small}
+]
+  \foreach \i/\yweight/\shift in {1/1/0,2/-1/5.5} {
+    \begin{scope}[xshift=\shift cm]
+      \node[tree node] (root) at (0,0) {\(G_{\i}\)};
+      \node[tree node] (x) at (-1.2,-1.1) {\(x\)};
+      \node[tree node] (y) at ( 1.2,-1.1) {\(y\)};
+      \node[tree node] (ux) at (-1.9,-2.2) {\(u\)};
+      \node[tree node] (vx) at (-0.5,-2.2) {\(v\)};
+      \node[tree node] (uy) at ( 0.5,-2.2) {\(u\)};
+      \node[tree node] (vy) at ( 1.9,-2.2) {\(v\)};
+
+      \draw (root) -- node[edge weight] {\(1\)} (x);
+      \draw (root) -- node[edge weight] {\(\yweight\)} (y);
+      \draw (x) -- node[edge weight] {\(2\)} (ux);
+      \draw (x) -- node[edge weight] {\(1\)} (vx);
+      \draw (y) -- node[edge weight] {\(1\)} (uy);
+      \draw (y) -- node[edge weight] {\(1\)} (vy);
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+
+To differentiate \(H_i\) with respect to an input, stay in the tree
+rooted at \(G_i\). Multiply the labels along each path to that input
+and add the two products. For \(i=1,2\), this gives
+\begin{align*}
+\frac{\partial H_i}{\partial u}
+&=
+\frac{\partial G_i}{\partial x}\frac{\partial x}{\partial u}
++
+\frac{\partial G_i}{\partial y}\frac{\partial y}{\partial u},\\
+\frac{\partial H_i}{\partial v}
+&=
+\frac{\partial G_i}{\partial x}\frac{\partial x}{\partial v}
++
+\frac{\partial G_i}{\partial y}\frac{\partial y}{\partial v}.
+\end{align*}
+The \(G_i\)-partials are evaluated at \(F(u,v)\). Reading the
+numerical labels in the two trees gives
+\[
+\frac{\partial H}{\partial u}(1,1)
+=
+\begin{pmatrix}
+1\cdot2+1\cdot1\\
+1\cdot2+(-1)\cdot1
+\end{pmatrix}
+=
+\begin{pmatrix}3\\1\end{pmatrix},
+\qquad
+\frac{\partial H}{\partial v}(1,1)
+=
+\begin{pmatrix}
+1\cdot1+1\cdot1\\
+1\cdot1+(-1)\cdot1
+\end{pmatrix}
+=
+\begin{pmatrix}2\\0\end{pmatrix}.
+\]
+
+\medskip
+\noindent\textbf{The same calculation by matrix multiplication.}
+A row of \(DG\) describes how one output responds to changes in
+\(x,y\). A column of \(DF\) describes how \(x,y\) respond to changes
+in one input.
+\[
+DF(u,v)=\begin{pmatrix}2u&1\\v&u\end{pmatrix},
+\qquad
+DG(x,y)=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+For example, to find \(\partial H_2/\partial v\) at \((1,1)\),
+take row \(2\) of \(DG(2,1)\) and column \(2\) of \(DF(1,1)\).
+Their dot product adds exactly the two paths in the \(G_2\) tree
+that end at \(v\).
+\[
+\underbrace{\begin{pmatrix}1&-1\end{pmatrix}}_{\text{row for }G_2}
+\underbrace{\begin{pmatrix}1\\1\end{pmatrix}}_{\text{column for }v}
+=
+\underbrace{1\cdot1}_{\text{through }x}
++
+\underbrace{(-1)\cdot1}_{\text{through }y}
+=0.
+\]
+
+The two coordinate directions pass through the derivative matrices
+in the same order as the inputs pass through \(F\) and \(G\).
+\[
+\begin{array}{c@{\quad}c@{\;\;}c@{\;\;}c@{\;\;}c@{\;\;}c}
+u\text{-direction}
+& \binom{1}{0}
+& \xrightarrow{\ DF(1,1)\ }
+& \binom{2}{1}
+& \xrightarrow{\ DG(2,1)\ }
+& \binom{3}{1}\\[9pt]
+v\text{-direction}
+& \binom{0}{1}
+& \xrightarrow{\ DF(1,1)\ }
+& \binom{1}{1}
+& \xrightarrow{\ DG(2,1)\ }
+& \binom{2}{0}
+\end{array}
+\]
+The vectors on the right are the first and second columns of
+\(DH(1,1)\). Hence
+\[
+D(G\circ F)(1,1)
+=DG(2,1)\,DF(1,1)
+=\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+ \begin{pmatrix}2&1\\1&1\end{pmatrix}
+=\boxed{\begin{pmatrix}3&2\\1&0\end{pmatrix}}.
+\]
+
+The zero in the second column has a simple interpretation. Hold
+\(u=1\) and change \(v\) from \(1\) to \(1+h\). Then \(x\) changes
+from \(2\) to \(2+h\), and \(y\) changes from \(1\) to \(1+h\).
+Their sum changes by \(2h\), and their difference stays equal to
+\(1\). The output change divided by \(h\) is therefore
+\(\binom{2}{0}\).
+
+\medskip
+\noindent\textbf{Check by direct differentiation.}
+Differentiating the explicit component functions
+\(H_1=u^2+v+uv\) and \(H_2=u^2+v-uv\) gives
+\[
+DH(u,v)
+=
+\begin{pmatrix}
+\partial H_1/\partial u & \partial H_1/\partial v\\
+\partial H_2/\partial u & \partial H_2/\partial v
+\end{pmatrix}
+=
+\begin{pmatrix}
+2u+v & 1+u\\
+2u-v & 1-u
+\end{pmatrix}.
+\]
+At \((u,v)=(1,1)\), this gives
+\(\begin{pmatrix}3&2\\1&0\end{pmatrix}\), as in the tree calculation.
+
+
+
+
+
 
 \begin{example}
 Suppose the temperature in space is given by

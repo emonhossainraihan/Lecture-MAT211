@@ -1,14 +1,120 @@
 \newpage
 \section{Lecture-12}
 \subsection{Implicit Function Theorem}
-Let's look $x^2+y^2=1$ closely. Is this a graph of a function? It's not.
-No, it's not. It's a relation between $x$ and $y$. But we want to study function so far. 
-At a neighborhood of $(x,y)$ except $(0,1)$ and $(0,-1)$, we can solve for $y$ as a function of $x$. 
-$y=\sqrt{1-x^2}$ or $y=-\sqrt{1-x^2}$ are explicit functions that give the same relation between $x$ and $y$
-as $x^2+y^2=1$. This is true locally near any point except $(0,1)$ and $(0,-1)$.
 
-The implicit function theorem provides conditions under which a relationship of the from $F(x,y)=0$ can be rewritten as
-a function $y=f(x)$ locally. 
+\begingroup
+\colorlet{iftaccent}{teal!70!black}
+\tikzset{
+    ift axis/.style={gray!75,-{Stealth[length=2mm]},thin},
+    ift curve/.style={black!65,line width=.85pt},
+    ift focus/.style={iftaccent,line width=1.4pt},
+    ift guide/.style={gray,densely dashed,thin}
+}
+
+\subsubsection*{Local graphs and linear approximation}
+
+When can an equation \(F(x,y)=0\) define \(y\) as a differentiable function of \(x\)
+near a known solution? Consider \(x^2+y^2=1\). For each \(-1<x<1\), the circle
+contains two points with that \(x\)-coordinate. Near \((0,1)\), a small neighborhood
+selects the upper branch \(y=\sqrt{1-x^2}\). Near \((0,-1)\), it selects
+\(y=-\sqrt{1-x^2}\). The same construction works at every point of the circle with
+\(y\ne 0\). Near \((1,0)\) or \((-1,0)\), every neighborhood contains points from both
+branches with the same \(x\)-coordinate.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3,font=\small]
+    \draw[ift axis] (-1.4,0)--(1.53,0) node[right] {\(x\)};
+    \draw[ift axis] (0,-1.15)--(0,1.45) node[above] {\(y\)};
+    \draw[ift curve] (0,0) circle (1);
+    \draw[iftaccent!65,densely dashed] (-.56,.73) rectangle (.56,1.17);
+    \draw[ift focus] (56:1) arc (56:124:1);
+    \fill[iftaccent] (0,1) circle (1.5pt) node[above right] {\((0,1)\)};
+    \node[left,align=right] at (-1.04,.88) {One branch\\near \((0,1)\)};
+    \draw[iftaccent,thin] (-1.03,.8)--(-.49,.88);
+
+    \draw[ift guide] (.76,-.55) rectangle (1.21,.55);
+    \draw[black,line width=1.3pt] (-31:1) arc (-31:31:1);
+    \fill (1,0) circle (1.5pt) node[above right] {\((1,0)\)};
+    \draw[ift guide] (.9,-.55)--(.9,.55);
+    \fill (.9,.43589) circle (1.4pt);
+    \fill (.9,-.43589) circle (1.4pt);
+    \draw[thin] (.91,-.44)--(1.34,-.59)
+        node[right,align=left] {Two nearby values of \(y\)\\for the same \(x\)};
+\end{tikzpicture}
+\end{center}
+
+Suppose \(F(a,b)=0\). If we change \(x\) to \(a+h\), how much should we change
+\(y\) to stay on the curve? The first-order approximation from our study of the
+total derivative gives
+\[
+    F(a+h,b+k)\approx F_x(a,b)h+F_y(a,b)k.
+\]
+Setting the linear expression equal to zero gives
+\[
+    k\approx -\frac{F_x(a,b)}{F_y(a,b)}h
+    \qquad\text{when } F_y(a,b)\ne 0.
+\]
+The denominator measures how changing \(y\) affects \(F\) to first order. When it
+is nonzero, a small change in \(y\) can compensate for the effect of changing
+\(x\). The theorem makes this local solvability precise.
+
+\subsubsection*{One equation}
+
+\begin{theorem}[Implicit Function Theorem for one equation]
+Let \(F:U\to\R\) be \(C^1\) on an open set \(U\subseteq\R^n\times\R\).
+Suppose \(F(\mathbf a,b)=0\) and \(F_y(\mathbf a,b)\ne 0\). Then there are an
+open neighborhood \(A\) of \(\mathbf a\) and an open interval \(J\) containing
+\(b\), with \(A\times J\subseteq U\), and a unique \(C^1\) function
+\(g:A\to J\) such that \(g(\mathbf a)=b\) and
+\[
+    F(\mathbf x,y)=0\iff y=g(\mathbf x)
+    \qquad ((\mathbf x,y)\in A\times J).
+\]
+The neighborhoods can be chosen so that \(F_y\) stays nonzero on
+\(A\times J\). For \(i=1,\ldots,n\), the derivative is given by
+\[
+    \frac{\partial g}{\partial x_i}(\mathbf x)
+    =-\frac{F_{x_i}(\mathbf x,g(\mathbf x))}
+            {F_y(\mathbf x,g(\mathbf x))}.
+\]
+\end{theorem}
+
+Once \(g\) is known to be differentiable, the formula follows from the chain
+rule applied to \(F(\mathbf x,g(\mathbf x))=0\). Differentiating with respect
+to \(x_i\) gives \(F_{x_i}+F_y\,\partial g/\partial x_i=0\), with both
+partials of \(F\) evaluated at \((\mathbf x,g(\mathbf x))\).
+
+\begin{example}
+For \(F(x,y)=x^2+y^2-1\), we have \(F_y=2y\). The theorem gives a local
+graph \(y=g(x)\) wherever \(y\ne 0\), with slope
+\[
+    g'(x)=-\frac{x}{g(x)}.
+\]
+Along the upper semicircle this slope starts at \(0\) when \(x=0\) and
+tends to \(-\infty\) as \(x\to 1^{-}\). At \((1,0)\) we can instead apply
+the theorem with \(x\) as the dependent variable, since \(F_x(1,0)=2\).
+The resulting graph is \(x=\sqrt{1-y^2}\) near \(y=0\).
+\begin{center}
+\begin{tikzpicture}[scale=2,font=\small]
+    \draw[ift axis] (-1.17,0)--(1.4,0) node[right] {\(x\)};
+    \draw[ift axis] (0,-.17)--(0,1.28) node[above] {\(y\)};
+    \draw[ift curve] (0:1) arc (0:180:1);
+    \draw[ift focus] (90:1) arc (90:36.8699:1);
+    \draw[ift guide] (0,1)--(.8,1)--(.8,0) node[below] {\(x\)};
+    \draw[iftaccent,thin,{Stealth}-{Stealth}] (.03,1.08)--(.77,1.08)
+        node[midway,above] {\(\Delta x\)};
+    \draw[iftaccent,thin,{Stealth}-{Stealth}] (.86,1)--(.86,.6)
+        node[midway,right] {\(\Delta y\)};
+    \draw[thin] (.53,.96)--(.99,.347);
+    \fill[iftaccent] (0,1) circle (1.5pt) node[above left] {\((0,1)\)};
+    \fill[iftaccent] (.8,.6) circle (1.5pt) node[below left] {\((x,g(x))\)};
+    \fill (1,0) circle (1.4pt);
+    \draw[black!65,dashed] (1,-.13)--(1,.46);
+    \node[right,align=left] at (1.06,.23) {Vertical\\tangent};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
 \begin{example}
     Consider $y^5+y^3+y+x=0$. It is trivial to write $x=f(y)$, but can we write $y=f(x)$?
     But there is no explicit formula for $y$ in terms of $x$, because there is no formula for the roots of a general quintic polynomial.
@@ -20,141 +126,185 @@ a function $y=f(x)$ locally.
 Which implies $\varphi$ is strictly increasing. In Calculus-I, we know that any odd degree polynomial has at least one real root.
 But since $\varphi$ is strictly increasing, it has exactly one real root. So we can write $y=f(x)$ locally near any point $(x_0,y_0)$, give me 
 $x_0$, we can find a unique $y_0$ such that $y_0^5+y_0^3+y_0+x_0=0$. We found a function $y=f(x)$, but $f$ is implicit.       
-\end{example} 
-\begin{theorem}
-Denote $\vec x=(x_1,\ldots,x_n)$. Let $F(\vec x,y)\in C^1$ in a neighborhood of $N_0(\vec x_0,y_0)$ such that
-\begin{enumerate}
-    \item $F(x_0,y_0)=0$,
-    \item $\dfrac{\partial F}{\partial y}(x_0,y_0)\neq 0$.
-\end{enumerate}
-Then there exists a neighborhood of \((x_0,y_0)\) in which there is a unique (implicit) function
-$y=f(\vec x)$ such that
-\begin{enumerate}
-    \item[(i)] \(y_0=f(\vec x_0)\),
-    \item[(ii)] \(F\bigl(\vec x,f(\vec x)\bigr)=0\) for every \(x\) in the neighborhood,
-    \item[(iii)] And the derivative of \(f\) is given by,
-    \[
-    \frac{\partial f}{\partial x_i}=-\frac{\dfrac{\partial F}{\partial x_i}}{\dfrac{\partial F}{\partial y}}
-    \]
-    in the neighborhood of $(\vec x_0,y_0)$.
-\end{enumerate}
-\end{theorem} 
-\begin{example}
-Given that $3x^2y - yz^2 - 4xz - 7 = 0$. We will show that near \((-1,1,2)\) we can write
-$y = f(x,z)$, and we will find $\frac{\partial f}{\partial x}(-1,2)$.
-Here,
-\[
-F(x,y,z) = 3x^2y - yz^2 - 4xz - 7 \in C^1
-\]
-And $F(-1,1,2) = 0$. Moreover,
-\[
-\frac{\partial F}{\partial y} = 3x^2 - z^2,
-\qquad
-\frac{\partial F}{\partial y}(-1,1,2) = -1 \ne 0.
-\]
-Thus, by the implicit function theorem, there exists a neighborhood of \((-1,1,2)\) in which there is a unique function \(y=f(x,z)\in C^1\) such
-that \(f(-1,2)=1\) and \(F\bigl(x,f(x,z),z\bigr)=0\) for every \((x,z)\) in the neighborhood. Moreover,
-\[
-\frac{\partial f}{\partial x}(-1,2) = -\frac{\frac{\partial F}{\partial x}}{\frac{\partial F}{\partial y}}(-1,1,2) = -\frac{6xy - 4z}{3x^2 - z^2}(-1,1,2) = -\frac{6(-1)(1) - 4(2)}{3(-1)^2 - (2)^2} = -\frac{-6 - 8}{3 - 4} = -\frac{-14}{-1} = -14.
-\]
-In fact, 
-\begin{align*}
-    3x^2y-yz^2&= 4xz+7\\
-    y(3x^2-z^2) &= 4xz+7\\
-    y&=\frac{4xz+7}{3x^2-z^2}.
-\end{align*}
-In this example, we can explicitly solve for \(y\) in terms of \(x\) and \(z\), but the implicit function theorem guarantees the existence of such a function even when an explicit formula is not available. The key point is that the condition \(\frac{\partial F}{\partial y}(-1,1,2) \neq 0\) ensures that we can locally solve for \(y\) as a function of \(x\) and \(z\).
-In this example, we can write $z=f(x,y)$ as well, but the theorem fails at \((-1,1,2)\) because
-\[\frac{\partial F}{\partial z}(-1,1,2) = 0.\]
 \end{example}
+
 \begin{example}
+Let \(F(x,y,z)=3x^2y-yz^2-4xz-7\). At \(p=(-1,1,2)\),
 \[
-\text{ex.}\qquad F(x,y)=(x-y)^3
+    F(p)=0,\qquad F_y(p)=(3x^2-z^2)\big|_p=-1.
 \]
+The theorem gives a unique \(C^1\) function \(y=g(x,z)\) near \((-1,2)\)
+with \(g(-1,2)=1\). Its \(x\)-partial is
 \[
-F(x,y)=0 \iff y=x
+    g_x(-1,2)=-\frac{F_x(p)}{F_y(p)}
+    =-\frac{6(-1)(1)-4(2)}{-1}=-14.
 \]
-There is an explicit function at any point.
-However, at \((0,0)\),
+In this case, solving algebraically gives
+\(g(x,z)=(4xz+7)/(3x^2-z^2)\) near \((-1,2)\).
+
+Can we solve for \(z\) near the same point? Here \(F_z(p)=0\). To see what
+happens, set \(x=-1\) and take \(y<1\) close to \(1\). The equation is
+\(yz^2-4z+7-3y=0\), with two roots
 \[
-\frac{\partial F}{\partial x}(0,0)=3(x-y)^2\big|_{(0,0)}=0,
+    z=\frac{2\pm\sqrt{(3y-4)(y-1)}}{y}.
 \]
-\[
-\frac{\partial F}{\partial y}(0,0)=-3(x-y)^2\big|_{(0,0)}=0.
-\]
-The theorem doesn't apply.
+Both approach \(2\) as \(y\to 1^{-}\), so the zero set near \(p\) cannot
+be written as a single graph \(z=g(x,y)\).
 \end{example}
-Let's prove the implicit function theorem for the case of two variables only.  
-\begin{proof}
-    $\frac{\partial F}{\partial y}(x_0,y_0)\neq 0$ implies w.l.o.g. $\frac{\partial F}{\partial y}(x_0,y_0)>0$.
-    Since, $F\in C^1$, $\frac{\partial F}{\partial y}$ is continuous, so $\frac{\partial F}{\partial y}>0$ 
-    at a neighborhood of $(x_0,y_0)$. What do we know about $F(x_0,y)$ function? Here we fixing $x_0$,
-    and view $F$ as a function of $y$. We know that $\frac{\partial F}{\partial y}>0$ at a neighborhood of $(x_0,y_0)$, which implies
-    $F(x_0,y)$ is a strictly increasing function. $\exists y_1$ sucht $F(x_0,y_1)>0$ and $\exists y_2$ such that $F(x_0,y_2)<0$.
-    Since $F\in C^1$, $F$ is continuous. Which implies $\forall x$ near $x_0$ (releasing our first variable),
-    \[ F(x,y_1)>0, \qquad F(x,y_2)<0\]
-    For such an $x$ near $x_0$, since $\frac{\partial F}{\partial y}>0$, $(x,y)$ is strictly increasing as a function of $y$, therefore $! \exists y$ such that $F(x,y)=0$.
-    This proves that $y=f(x)$ exists and is unique. Now,
-    \begin{align*}
-        F(x,f(x))&=0\\
-        \frac{\partial F}{\partial x} \cdot 1+ \frac{\partial F}{\partial y} \frac{d f}{d x} &= 0
-        \implies \frac{d f}{d x} = -\frac{\frac{\partial F}{\partial x}}{\frac{\partial F}{\partial y}}.
-    \end{align*}
-\end{proof}
-\begin{theorem}
-    $$
-    \begin{cases}
-        F_1(x_1,\cdots,x_n,z_1,\cdots,z_m)&=0\\
-        \vdots\\
-        F_m(x_1,\cdots,x_n,z_1,\cdots,z_m)&=0
-    \end{cases}
-    $$
-    where $F_i\in C^1$ for $i=1,\cdots,m$. Let 
-\[\triangle=\det\begin{pmatrix}
-\frac{\partial F_1}{\partial z_1} & \cdots & \frac{\partial F_1}{\partial z_m}\\
-\vdots & \ddots & \vdots\\
-\frac{\partial F_m}{\partial z_1} & \cdots & \frac{\partial F_m}{\partial z_m}
-\end{pmatrix}\]
-If $\triangle\neq 0$ at a point $(\vec x^0,\vec z^0)$, then near that point, there are unique functions $z_i = f_i(x_1,\cdots,x_n)$ for $i=1,\cdots,m$ such that the system of equations is satisfied.
-and the partial derivatives of $f_i$'s can be computed using implicit differentiation.
+
+\subsubsection*{Systems of equations}
+
+For a system \(F(\mathbf x,\mathbf y)=\mathbf 0\) of \(m\) equations,
+we want to solve for \(m\) dependent variables \(\mathbf y\) in terms of
+\(n\) independent variables \(\mathbf x\). Near a solution
+\((\mathbf a,\mathbf b)\), the linearized equation for changes
+\(\mathbf h\) and \(\mathbf k\) is
+\[
+    D_{\mathbf x}F(\mathbf a,\mathbf b)\,\mathbf h
+    +D_{\mathbf y}F(\mathbf a,\mathbf b)\,\mathbf k=\mathbf 0.
+\]
+The matrix \(D_{\mathbf y}F\) has entries
+\((D_{\mathbf y}F)_{ij}=\partial F_i/\partial y_j\).
+Its invertibility lets us solve the linear system for \(\mathbf k\).
+\begin{theorem}[Implicit Function Theorem for a system]
+Let \(F:U\to\R^m\) be \(C^1\) on an open set
+\(U\subseteq\R^n\times\R^m\). Suppose \(F(\mathbf a,\mathbf b)=\mathbf 0\)
+and \(\det D_{\mathbf y}F(\mathbf a,\mathbf b)\ne 0\).
+Then there are open neighborhoods \(A\) of \(\mathbf a\) and \(B\)
+of \(\mathbf b\), with \(A\times B\subseteq U\), and a unique \(C^1\)
+function \(g:A\to B\) such that \(g(\mathbf a)=\mathbf b\) and
+\[
+    F(\mathbf x,\mathbf y)=\mathbf 0\iff\mathbf y=g(\mathbf x)
+    \qquad ((\mathbf x,\mathbf y)\in A\times B).
+\]
+The neighborhoods can be chosen so that \(D_{\mathbf y}F\) is invertible
+on \(A\times B\). With both Jacobian blocks evaluated at
+\((\mathbf x,g(\mathbf x))\), we have
+\[
+    Dg(\mathbf x)=-\bigl(D_{\mathbf y}F\bigr)^{-1}D_{\mathbf x}F.
+\]
 \end{theorem}
+
+\begin{proof}
+Define \(H(\mathbf x,\mathbf y)=(\mathbf x,F(\mathbf x,\mathbf y))\).
+Its Jacobian at \((\mathbf a,\mathbf b)\) is the block triangular matrix
+\[
+    DH(\mathbf a,\mathbf b)
+    =\begin{pmatrix} I_n & 0 \\ D_{\mathbf x}F & D_{\mathbf y}F \end{pmatrix}.
+\]
+Thus \(DH\) is invertible at that point. By the inverse function theorem
+from Lecture 11, \(H\) has a local \(C^1\) inverse near
+\((\mathbf a,\mathbf 0)\). Since \(H\) preserves the first \(n\)
+coordinates, write \(H^{-1}(\mathbf x,\mathbf 0)=(\mathbf x,g(\mathbf x))\).
+Choose \(A\times B\) inside the neighborhood where \(H\) is injective,
+and shrink it so that \(D_{\mathbf y}F\) remains invertible there and
+\(g(A)\subseteq B\). This gives the stated characterization of the solutions. Finally, the chain rule gives
+\(D_{\mathbf x}F+D_{\mathbf y}F\,Dg=0\) along the graph, which yields
+the formula for \(Dg\).
+\end{proof}
+
 \begin{example}
-Consider the system of equations:
+Consider the system
 \[
-\begin{cases}
-    xu+yvu^2&=2\\
-    xu^3+y^2v^4&=2
-\end{cases}
+    \begin{cases}
+        xu+yvu^2=2,\\
+        xu^3+y^2v^4=2.
+    \end{cases}
 \]
-Let's show that near $(x,y,u,v)=(1,1,1,1)$, we can express $u$ and $v$ as functions of $x$ and $y$.
+Subtract \(2\) from each left-hand side to define \(F_1,F_2\).
+At \(p=(1,1,1,1)\), both equations hold. The Jacobian with respect to
+the proposed dependent variables is
 \[
-\begin{cases}
-F_1(x,y,u,v) &= xu+yvu^2-2\\
-F_2(x,y,u,v) &= xu^3+y^2v^4-2
-\end{cases}
+    D_{(u,v)}F
+    =\begin{pmatrix}
+        x+2yvu & yu^2\\
+        3xu^2  & 4y^2v^3
+    \end{pmatrix},\qquad
+    D_{(u,v)}F(p)=\begin{pmatrix}3&1\\3&4\end{pmatrix}.
 \]
-Here, \[
-\triangle = \det\begin{pmatrix}
-\frac{\partial F_1}{\partial u} & \frac{\partial F_1}{\partial v}\\
-\frac{\partial F_2}{\partial u} & \frac{\partial F_2}{\partial v}
-\end{pmatrix} = \det\begin{pmatrix}x+2yvu & yu^2\\
-3xu^2 & 4y^2v^3 \end{pmatrix}.
-\]
-Evaluating at the point $(1,1,1,1)$ gives:
-\[\triangle(1,1,1,1) = \det\begin{pmatrix}1+2(1)(1) & 1(1)^2\\
-3(1)(1)^2 & 4(1)^2(1)^3 \end{pmatrix} = \det\begin{pmatrix}3 & 1\\
-3 & 4 \end{pmatrix} = 3\cdot4 - 1\cdot3 = 12 - 3 = 9 \neq 0.\]
-By the implicit function theorem, there exist unique functions \(u=f_1(x,y)\) and \(v=f_2(x,y)\) near the point $(1,1,1,1)$.
-Let's find $\frac{\partial u}{\partial x}(1,1)$:
+The determinant at \(p\) is \(9\). Hence we can solve for \(u,v\) as
+\(C^1\) functions of \(x,y\) near \((1,1)\), with \(u(1,1)=v(1,1)=1\).
+The \(x\) column of the chain-rule equation gives
 \[
-\begin{cases}
-    u+x\frac{\partial u}{\partial x}+y\frac{\partial v}{\partial x}u^2+2yvu\frac{\partial u}{\partial x}&=0\\
-    u^3+3xu^2\frac{\partial u}{\partial x}+y^2\cdot 4v^3\frac{\partial v}{\partial x}&=0
-\end{cases} \implies 
-\begin{cases}
-    3\frac{\partial u}{\partial x}+\frac{\partial v}{\partial x}&=-1\\
-    3\frac{\partial u}{\partial x}+4\frac{\partial v}{\partial x}&=-1
-\end{cases}
-\]  
-Now, solve the system of equations to find $\frac{\partial u}{\partial x}(1,1)$.
+    \begin{pmatrix}3&1\\3&4\end{pmatrix}
+    \begin{pmatrix}u_x(1,1)\\v_x(1,1)\end{pmatrix}
+    =-\begin{pmatrix}u\\u^3\end{pmatrix}\bigg|_p
+    =\begin{pmatrix}-1\\-1\end{pmatrix}.
+\]
+Subtracting the first equation from the second gives \(v_x(1,1)=0\).
+The first equation then gives \(u_x(1,1)=-1/3\).
 \end{example}
+\subsubsection*{Geometry of level sets}
+For the unit sphere, \(F(x,y,z)=x^2+y^2+z^2-1\) has gradient
+\((2x,2y,2z)\). At each point of the sphere, at least one coordinate
+partial is nonzero, so that coordinate can be written locally as a
+function of the other two. Near the north pole, \(F_z(0,0,1)=2\), and
+the graph is \(z=\sqrt{1-x^2-y^2}\).
+\begin{center}
+\begin{tikzpicture}[font=\small]
+    \begin{scope}[shift={(-1.8,0)}]
+        \shade[ball color=gray!12,opacity=.65] (0,0) circle (1.42);
+        \draw[ift curve] (0,0) circle (1.42);
+        \draw[gray!55] (-1.42,0) arc (180:360:1.42 and .39);
+        \draw[gray!55,dashed] (1.42,0) arc (0:180:1.42 and .39);
+        \draw[gray!40] (0,0) ellipse (.62 and 1.42);
+        \fill[iftaccent!20] (120:1.42) arc (120:60:1.42)
+            arc (0:-180:.71 and .19)--cycle;
+        \draw[ift focus] (120:1.42) arc (120:60:1.42)
+            arc (0:-180:.71 and .19);
+        \draw[iftaccent,dashed] (60:1.42) arc (0:180:.71 and .19);
+        \fill[iftaccent] (0,1.42) circle (1.5pt) node[above] {\((0,0,1)\)};
+        \node at (0,-1.66) {\(S^2\)};
+    \end{scope}
+    \begin{scope}[shift={(2.35,-.45)}]
+        \filldraw[fill=iftaccent!8,draw=iftaccent]
+            (-1.2,0)--(0,.65)--(1.2,0)--(0,-.65)--cycle;
+        \draw[iftaccent!45] (-.6,.325)--(.6,-.325) (-.6,-.325)--(.6,.325);
+        \draw[ift axis] (0,0)--(1.15,-.62) node[right] {\(x\)};
+        \draw[ift axis] (0,0)--(1.15,.62) node[right] {\(y\)};
+        \node[align=center] at (0,-1.13) {Local domain\\in the \(xy\)-plane};
+    \end{scope}
+    \draw[iftaccent,thin,-{Stealth}] (-.94,1.15) to[bend left=14]
+        node[above,sloped] {\((x,y,z)\mapsto(x,y)\)} (2.3,.23);
+\end{tikzpicture}
+\end{center}
+
+More generally, if \(F:\R^N\to\R^m\) is \(C^1\) and \(DF\) has rank
+\(m\) at a point of \(F^{-1}(\mathbf 0)\), some \(m\) columns form an
+invertible block. We can solve locally for their corresponding
+coordinates in terms of the remaining \(N-m\). The level set is
+therefore locally a \(C^1\) graph of dimension \(N-m\).
+
+\subsubsection*{When the partial derivative vanishes}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+    \foreach \offset in {0,4.15,8.3} {
+        \begin{scope}[xshift=\offset cm]
+            \draw[ift axis] (-1.17,0)--(1.22,0) node[right] {\(x\)};
+            \draw[ift axis] (0,-1.05)--(0,1.18) node[above] {\(y\)};
+        \end{scope}
+    }
+    \draw[ift focus] (-1,-1)--(1,1) (-1,1)--(1,-1);
+    \begin{scope}[xshift=4.15cm]
+        \draw[ift focus,domain=-1:1,samples=60,variable=\t]
+            plot ({\t*\t},{\t*\t*\t});
+    \end{scope}
+    \draw[ift focus] (7.2,0)--(9.4,0);
+    \foreach \offset in {0,4.15,8.3} {
+        \fill (\offset,0) circle (1.5pt);
+    }
+    \node[align=center] at (0,-1.53) {\(y^2-x^2=0\)\\Crossing branches};
+    \node[align=center] at (4.15,-1.53) {\(y^2-x^3=0\)\\Cusp};
+    \node[align=center] at (8.3,-1.53) {\(y^3=0\)\\Smooth graph};
+\end{tikzpicture}
+\end{center}
+
+In all three equations, \(F_y(0,0)=0\). The crossing and the cusp both
+give two nearby \(y\)-values for some \(x\) arbitrarily close to zero.
+The third equation gives the smooth graph \(y=0\). Likewise,
+\((x-y)^3=0\) gives the graph \(y=x\), even though both partial
+derivatives of \((x-y)^3\) vanish on that graph. When the derivative
+condition fails, the theorem leaves local solvability undecided.
+
+\endgroup
