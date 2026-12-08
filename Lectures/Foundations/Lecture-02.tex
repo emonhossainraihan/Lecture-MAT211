@@ -1,42 +1,33 @@
 \newpage
-\section{Lecture-02}
+\section{Vector Spaces and Metric Spaces}
 \subsection{Vector Spaces}
 \begin{definition}[Euclidean Vector Space]
 	A Euclidean vector space is a finite-dimensional inner product space over $\R$.
 \end{definition}
 
-\begin{definition}[Inner product space]
-	An inner product space is a vector space $V$ over the field $F$ together with an inner product, that is, a map
-	\[ \langle \cdot,\cdot \rangle : V \times V \to F\]
-	that satisfies the following three properties for all vectors $x,y,z \in V$ and all scalars $a,b \in F$.
-	\begin{enumerate}
-		\item (Symmetry) $\langle x,y \rangle = \langle y,x \rangle$.
-		\item (Linearity in the first argument)  $\langle ax + by,z \rangle = a \langle x,z \rangle + b \langle y,z \rangle$.
-
-		\item (Positive-definiteness) If $x \neq 0$ then,  $\langle x,x \rangle  > 0$.
-	\end{enumerate}
+\begin{definition}[Real inner product space]
+A real inner product space is a real vector space \(V\) with a map
+\(\langle\cdot,\cdot\rangle:V\times V\to\R\) satisfying, for all
+\(u,v,w\in V\) and \(a,b\in\R\),
+\begin{enumerate}
+    \item \(\langle u,v\rangle=\langle v,u\rangle\).
+    \item \(\langle au+bv,w\rangle=a\langle u,w\rangle+b\langle v,w\rangle\).
+    \item \(\langle u,u\rangle>0\) whenever \(u\ne 0\).
+\end{enumerate}
 \end{definition}
 
 \begin{example}
-	Verify that the dot product function $\langle \cdot, \cdot \rangle : \R \times \R \to \R$ is an inner product.
-
-	To verify this we must prove the three conditions shown above. Let $u = (a,b)$ and  $v = (c,d)$. Then,
-	\begin{enumerate}
-		\item $\langle u, v \rangle = ac + bd = ca + db = \langle v,u \rangle.$
-		\item Let $a,b \in \R$ and $u,v,w \in \R^2$ with $u = (u_1,u_2), v = (v_1,v_2), w = (w_1,w_2)$. Then
-
-	\end{enumerate}
-	\begin{align*}
-		\langle au + bv, w \rangle & = (au_1 + bv_1) w_1 + (au_2+bv_2) w_2            \\
-		                           & = au_1w_1 + bv_1w_1 + au_2w_2 + bv_2w_2          \\
-		                           & = a(u_1w_1 + u_2w_2) + b(v_1w_1 + v_2w_2)        \\
-		                           & = a \langle u,w \rangle + b \langle v,w \rangle.
-	\end{align*}
-	\begin{enumerate}
-		\item[3.] For any $u = (u_1,u_2)$,
-		      \[ \langle u, u \rangle = {u_1}^2 + {u_2}^2.\]
-		      Since squares of non-zero numbers are positive, we have  ${u_1}^2 >0, {u_2}^2 > 0$ and therefore,  $\langle u,u \rangle > 0$.
-	\end{enumerate}
+For \(u=(u_1,u_2)\) and \(v=(v_1,v_2)\), define
+\(\langle u,v\rangle=u_1v_1+u_2v_2\). This is a map
+\(\R^2\times\R^2\to\R\). It is symmetric because multiplication of real
+numbers is commutative. For \(w=(w_1,w_2)\),
+\[
+    \langle au+bv,w\rangle
+    =(au_1+bv_1)w_1+(au_2+bv_2)w_2
+    =a\langle u,w\rangle+b\langle v,w\rangle .
+\]
+Finally, if \(u\ne 0\), at least one coordinate is nonzero, so
+\(\langle u,u\rangle=u_1^2+u_2^2>0\).
 \end{example}
 
 \begin{definition}[Informal]

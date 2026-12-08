@@ -1,52 +1,156 @@
 \newpage
-\section{Lecture-16}
-\subsection{Double Integrals (contd.)}
-\begin{example}
-Prove the Gaussian integral:
+\section{Change of Variables in Multiple Integrals}
+\subsection{The change-of-variables theorem}
+
+A change of variables can straighten the boundary of a region or
+simplify the integrand. It also changes the size of small area or volume
+elements. Near a point \(\mathbf u\), the linear map \(DT(\mathbf u)\)
+approximates the coordinate map \(T\). It scales area or volume by
+\(\lvert\det DT(\mathbf u)\rvert\).
+
+\begin{theorem}[Change of variables]
+Let \(T:U\to V\) be a \(C^1\) bijection with a \(C^1\) inverse between
+open subsets of \(\R^n\), for \(n=2\) or \(3\). Let \(E\subset U\) be
+compact with boundary of area or volume zero, and put \(D=T(E)\).
+If \(f\) is continuous on \(D\), then
 \[
-   \int_{-\infty}^{\infty} e^{-x^2}\:dx=\sqrt{\pi}.
+    \int_D f(\mathbf x)\,d\mathbf x
+    =\int_E f(T(\mathbf u))\,\lvert\det DT(\mathbf u)\rvert\,d\mathbf u.
+\]
+\end{theorem}
+
+In practice, first write the bounds of the region in the new variables.
+Then substitute into the integrand and multiply by the absolute
+Jacobian determinant from new coordinates to old coordinates. If the
+map you know is \(S=T^{-1}\), the inverse function theorem gives
+\(\lvert\det DT(\mathbf u)\rvert=1/\lvert\det DS(T(\mathbf u))\rvert\).
+
+\subsection{Polar coordinates}
+
+For \(T(r,\theta)=(r\cos\theta,r\sin\theta)\), the Jacobian matrix
+from Lecture~11 is
+\[
+    DT(r,\theta)=\begin{pmatrix}
+        \cos\theta & -r\sin\theta\\
+        \sin\theta & r\cos\theta
+    \end{pmatrix},
+    \qquad
+    \left|\det DT(r,\theta)\right|=r
+    \quad(r>0).
+\]
+Thus \(dA=r\,dr\,d\theta\). For a full disk, we can split the angular
+range into sectors and apply the rule for \(r>0\), then take the limit
+at \(r=0\). The radial cuts have area zero.
+
+\begin{example}[An annular sector]
+Let \(D\) be the first-quadrant region between \(x^2+y^2=1\),
+\(x^2+y^2=4\), \(y=x\), and \(y=\sqrt3\,x\).
+To integrate \(\arctan(y/x)\) over \(D\), use polar coordinates.
+The circles give \(1\le r\le2\), and the two rays
+give \(\pi/4\le\theta\le\pi/3\). On this angular interval
+\(\arctan(y/x)=\theta\). Therefore
+\[
+    \iint_D \arctan(y/x)\,dA
+    =\int_{\pi/4}^{\pi/3}\int_1^2 \theta r\,dr\,d\theta
+    =\frac{3}{2}\left[\frac{\theta^2}{2}\right]_{\pi/4}^{\pi/3}
+    =\frac{7\pi^2}{192}.
 \]
 \end{example}
 
-\begin{example}
-Evaluate using polar coordinates:
-$$
-   \iint_D \arctan\left(\frac{y}{x}\right),dx,dy,
-$$
-where D is the region bounded by $x^2+y^2=1, x^2+y^2=4$, and the lines $y=x,y=\sqrt3x$.\\ 
-\textbf{Solution:} $\boxed{\frac{7\pi^2}{192}}$
+\begin{example}[The Gaussian integral]
+For \(R>0\), put \(I_R=\int_{-R}^R e^{-x^2}\,dx\).
+Fubini's theorem on the square gives
+\[
+    I_R^2=\iint_{[-R,R]^2} e^{-(x^2+y^2)}\,dA.
+\]
+The square contains the disk of radius \(R\) and lies within the disk
+of radius \(\sqrt2\,R\). On a disk \(D_s\) of radius \(s\), polar
+coordinates give
+\[
+    \iint_{D_s} e^{-(x^2+y^2)}\,dA
+    =2\pi\int_0^s e^{-r^2}r\,dr
+    =\pi(1-e^{-s^2}).
+\]
+The integrand is nonnegative, so the two disk integrals squeeze
+\(I_R^2\) to \(\pi\) as \(R\to\infty\). Since \(I_R\ge0\),
+\(\int_{-\infty}^{\infty} e^{-x^2}\,dx=\sqrt\pi\).
 \end{example}
 
-
-\begin{example}
-Evaluate the double integral by changing variables:
-$$
-   \iint_D \sqrt{xy}\:dx\:dy,
-$$
-where $D$ is the region in the first quadrant bounded by $y^2=3x, y^2=6x, xy=4, xy=9$.\\
-\textbf{Solution:} $\boxed{\frac{38\ln{2}}{9}}$  
-
-\end{example} 
-
-\begin{example}
-    Let $V$ be bounded by $y=x, y=2x, z=h, z=x^2+y^2$ and $z=2(x^2+y^2)$ where $x,y,z\geq 0$. Find the volume of this solid.\\ 
-\textbf{Solution:} $\boxed{\frac{h^2}{8}\left(\arctan 2-\frac{\pi}{4}\right)}$ 
+\begin{example}[Volume between paraboloids]
+Let \(h>0\). In the first octant, consider the solid between \(y=x\)
+and \(y=2x\) with \(r^2\le z\le 2r^2\) and \(z\le h\), where
+\(r^2=x^2+y^2\). At fixed \(z\), the inequalities give
+\(\sqrt{z/2}\le r\le\sqrt z\). Extending polar coordinates with the
+unchanged height coordinate gives \(dV=r\,dr\,dz\,d\theta\) in the
+following order.
+\[
+    \operatorname{Vol}(V)
+    =\int_{\pi/4}^{\arctan 2}\int_0^h
+        \int_{\sqrt{z/2}}^{\sqrt z}r\,dr\,dz\,d\theta
+    =\frac{h^2}{8}\left(\arctan 2-\frac{\pi}{4}\right).
+\]
 \end{example}
 
-\begin{example}
-   Find the volume of the upper hemisphere of the sphere $x^2+y^2+z^2=1$ that lies above the $xy$-plane.\\
-\textbf{Solution:} $\boxed{\frac{2\pi}{3}}$
+\begin{example}[Volume of the upper unit hemisphere]
+Above the point \((x,y)\) in the unit disk the solid has height
+\(\sqrt{1-x^2-y^2}\). Integrating that height gives
+\[
+    \operatorname{Vol}(V)
+    =2\pi\int_0^1 r\sqrt{1-r^2}\,dr=\frac{2\pi}{3}.
+\]
 \end{example}
 
-\begin{example}
-Evaluate the triple integral using a change of variables:
-$$
-    \iiint_V \frac{xy}{z}\:dx\:dy\:dz
-$$
-where
-$$
-V=\{(x,y,z):x,y,z\ge0,3x\le y\le4x,1\le xy\le2,z\le x^2+y^2\le3z\}.
-$$
+\subsection{Changes of variables adapted to the boundary}
 
+\begin{example}[A region bounded by parabolas and hyperbolas]
+Evaluate \(\iint_D\sqrt{xy}\,dA\) on the first-quadrant region bounded
+by \(y^2=3x,\ y^2=6x,\ xy=4,\ xy=9\). Use
+\(u=y^2/x\) and \(v=xy\). The region becomes
+\(3\le u\le 6,\ 4\le v\le 9\), with inverse
+\(x=(v^2/u)^{1/3}\), \(y=(uv)^{1/3}\). Since
+\[
+    \det\frac{\partial(u,v)}{\partial(x,y)}
+    =\det\begin{pmatrix}-u/x & 2u/y\\ y & x\end{pmatrix}
+    =-3u,
+\]
+the area factor for the inverse is \(1/(3u)\). The integral is
+\[
+    \int_3^6\int_4^9\frac{\sqrt v}{3u}\,dv\,du
+    =\frac{38\ln 2}{9}.
+\]
+\end{example}
 
+\begin{example}[A triple integral]
+Evaluate \(\iiint_V (xy/z)\,dV\), where the solid in the first octant
+satisfies
+\[
+    3x\le y\le 4x,\qquad 1\le xy\le 2,\qquad
+    z\le x^2+y^2\le 3z.
+\]
+The variables
+\[
+    u=y/x,\qquad v=xy,\qquad w=(x^2+y^2)/z
+\]
+turn the bounds into \(3\le u\le4,\ 1\le v\le2,\ 1\le w\le3\).
+Here \(x,y,z>0\) on the solid. The inverse is
+\[
+    x=\sqrt{v/u},\qquad y=\sqrt{uv},\qquad
+    z=\frac{v(u+u^{-1})}{w}.
+\]
+Because \(x\) and \(y\) are independent of \(w\), the determinant of the
+inverse factors into the \(2\times2\) determinant for \((x,y)\) and
+the entry \(\partial z/\partial w\). The forward \(2\times2\)
+determinant for \((u,v)=(y/x,xy)\) is \(-2u\), and
+\(\partial z/\partial w=-z/w\). Hence
+\[
+    \left|\det\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|
+    =\frac{1}{2u}\frac{z}{w}.
+\]
+Multiplication by \(xy/z=v/z\) gives \(v/(2uw)\). Integrating on the
+new box yields
+\[
+    \iiint_V \frac{xy}{z}\,dV
+    =\int_3^4\int_1^2\int_1^3\frac{v}{2uw}\,dw\,dv\,du
+    =\frac34\ln(4/3)\ln 3.
+\]
 \end{example}

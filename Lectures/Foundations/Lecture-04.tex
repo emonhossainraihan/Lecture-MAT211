@@ -1,13 +1,13 @@
 \newpage
-\section{Lecture-04}
+\section{Functions and One-Variable Limits}
 \subsection{Scalar Functions of Several Variables}
 
-In many areas of mathematics, we encounter quantities that depend on more than one variable. For instance, the temperature in a room may depend on position, the elevation of a landscape depends on location, and the pressure of a gas may depend on both volume and temperature. These are all examples of \emph{scalar functions of several variables}: functions that assign a real number to each point in $\mathbb{R}^n$.
+In many areas of mathematics, we encounter quantities that depend on more than one variable. For instance, the temperature in a room may depend on position, the elevation of a landscape depends on location, and the pressure of a gas may depend on both volume and temperature. These are all examples of \emph{scalar functions of several variables}: functions that assign a real number to each point of a domain in \(\R^n\).
 
 \begin{definition}
 A \emph{scalar function of several variables} is a function
 \[
-f:\mathbb{R}^n\to\mathbb{R}.
+f:D\to\R,\qquad D\subseteq\R^n.
 \]
 Thus, to each point
 \[
@@ -43,7 +43,7 @@ This is only a change in notation; the meaning is the same.
 \end{definition}
 
 \begin{definition}
-Let $f:\mathbb{R}^n\to\mathbb{R}$. The \emph{graph} of $f$ is the subset of $\mathbb{R}^{n+1}$ defined by
+Let \(f:D\to\R\), where \(D\subseteq\R^n\). The \emph{graph} of \(f\) is the subset of $\mathbb{R}^{n+1}$ defined by
 \[
 \operatorname{graph}(f)
 =
@@ -52,26 +52,27 @@ Let $f:\mathbb{R}^n\to\mathbb{R}$. The \emph{graph} of $f$ is the subset of $\ma
 \vec x\\
 f(\vec x)
 \end{pmatrix}
-: \vec x\in\mathbb{R}^n
+: \vec x\in D
 \right\}.
 \]
-Equivalently, the graph is the set of all points $(x_1,\dots,x_n,f(x_1,\dots,x_n))$ in $\mathbb{R}^{n+1}$.
+For each input \((x_1,\dots,x_n)\in D\), the last coordinate of the
+corresponding graph point is \(f(x_1,\dots,x_n)\).
 \end{definition}
 
 When $n=1$ or $n=2$, the graph often gives a useful geometric picture of the function. For functions of two variables, one may think of the graph as a surface in $\mathbb{R}^3$.
 
 Another helpful way to visualize a function is through its \emph{level sets}. For a constant $c\in\mathbb{R}$, the level set of $f$ corresponding to $c$ is the set
 \[
-\{\vec x\in\mathbb{R}^n : f(\vec x)=c\}.
+\{\vec x\in D : f(\vec x)=c\}.
 \]
 In the case $n=2$, these are often called \emph{level curves} or \emph{contour curves}, since they resemble the contour lines on a topographic map.
 
 \begin{example}
-    Let $f:\mathbb{R}^2\to\mathbb{R}$ be defined by
+    Consider the real-valued function
     \[
      f(x,y)=\sqrt{1-\frac{x^2}{9}-\frac{y^2}{4}}
     \]
-    Find the domain and range of $f$, and describe its graph and level curves for various values of $c=0,1$.
+    Find the domain and range of $f$, and describe its graph and level curves for different values of \(c\), including \(c=0\) and \(c=1\).
 \end{example}
 
 \begin{example}
@@ -133,7 +134,7 @@ Such functions take points in $\mathbb{R}^n$ as inputs and return vectors in $\m
 \begin{definition}
 A \emph{vector function of several variables} is a function
 \[
-\mathbf{f}:\mathbb{R}^n\to\mathbb{R}^m.
+\mathbf f:D\to\R^m,\qquad D\subseteq\R^n.
 \]
 Thus, for each point
 \[
@@ -156,7 +157,7 @@ f_1(\vec x)\\
 f_m(\vec x)
 \end{pmatrix},
 \]
-then each $f_i:\mathbb{R}^n\to\mathbb{R}$ is a scalar-valued function, called the $i$th \emph{component function} of $\mathbf{f}$. In this way, a vector-valued function may be regarded as a collection of $m$ scalar-valued functions of $n$ variables.
+then each \(f_i:D\to\R\) is a scalar-valued function, called the $i$th \emph{component function} of $\mathbf{f}$. In this way, a vector-valued function may be regarded as a collection of $m$ scalar-valued functions of $n$ variables.
 \end{definition}
 
 It is often convenient to write the input vector in coordinate form. Thus, instead of writing $\mathbf{f}(\vec x)$, where
@@ -173,23 +174,6 @@ we may simply write
 \mathbf{f}(x_1,\dots,x_n).
 \]
 This is only a notational simplification.
-
-\begin{definition}
-Let $\mathbf{f}:\mathbb{R}^n\to\mathbb{R}^m$ be a vector-valued function. If
-\[
-\mathbf{f}(\vec x)=
-\begin{pmatrix}
-f_1(\vec x)\\
-\vdots\\
-f_m(\vec x)
-\end{pmatrix},
-\]
-then $\mathbf{f}$ is said to be determined by its component functions
-\[
-f_1,\dots,f_m:\mathbb{R}^n\to\mathbb{R}.
-\]
-Accordingly, many properties of $\mathbf{f}$ can be studied by examining its components one at a time.
-\end{definition}
 
 Vector-valued functions are especially important in geometry and applied mathematics. They arise in the study of parametrized curves and surfaces, as well as in vector fields such as velocity fields, gravitational fields, and electromagnetic fields.
 
@@ -241,13 +225,13 @@ For more interactive visualizations of scalar and vector functions, see \url{htt
 
 \subsection{Limits of Functions of One Variable}
 \begin{definition}
-Let $I$ be an open interval containing $c$, and let $f$ be a function defined on $I$, except possibly at $c$. We say that the \emph{limit} of $f(x)$ as $x$ approaches $c$ is $L$, and write
+Let \(f:D\to\R\), where \(D\subseteq\R\), and let \(c\) be an
+accumulation point of \(D\). Thus every interval around \(c\) contains a
+point of \(D\) other than \(c\). We write \(\lim_{x\to c} f(x)=L\) if
+for every \(\varepsilon>0\) there exists \(\delta>0\) such that
 \[
-\lim_{x\to c} f(x)=L,
-\]
-if for every $\varepsilon>0$, there exists $\delta>0$ such that for all $x\neq c$, 
-\[
-|x-c|<\delta \implies |f(x)-L|<\varepsilon.
+    x\in D,\quad 0<|x-c|<\delta
+    \quad\Longrightarrow\quad |f(x)-L|<\varepsilon .
 \]
 \end{definition}
 \begin{example}
@@ -448,71 +432,15 @@ $0.01$ units of $2$.
 
 So far we have found that if $\varepsilon=0.5$, then $\delta\le 1.75$, and if
 $\varepsilon=0.01$, then $\delta\le 0.0399$.
-Since the pattern is not yet obvious, we now switch to a general $\varepsilon$
-and determine $\delta$ symbolically.
+For a choice that works for every \(\varepsilon>0\), let
+\(\delta=\min\{1,2\varepsilon\}\). If \(0<|x-4|<\delta\), then \(x>3\),
+and rationalizing gives
+\[
+    |\sqrt{x}-2|=\frac{|x-4|}{\sqrt{x}+2}
+    \le \frac{|x-4|}{2}<\frac{\delta}{2}\le\varepsilon .
+\]
+Hence \(\lim_{x\to 4}\sqrt{x}=2\).
 
-Assume that $y=\sqrt{x}$ is within $\varepsilon$ units of $2$:
-\begin{align*}
-|y-2| &< \varepsilon \\
--\varepsilon &< y-2 < \varepsilon
-&& \text{(definition of absolute value)}\\
--\varepsilon &< \sqrt{x}-2 < \varepsilon
-&& \text{(since } y=\sqrt{x}\text{)}\\
-2-\varepsilon &< \sqrt{x} < 2+\varepsilon
-&& \text{(add 2)}\\
-(2-\varepsilon)^2 &< x < (2+\varepsilon)^2
-&& \text{(square all terms)}\\
-4-4\varepsilon+\varepsilon^2 &< x < 4+4\varepsilon+\varepsilon^2
-&& \text{(expand)}\\
-4-(4\varepsilon-\varepsilon^2) &< x < 4+(4\varepsilon+\varepsilon^2).
-\end{align*}
-This last inequality is in the desired form
-\[
-4-\text{something}<x<4+\text{something}.
-\]
-Since we want this interval to describe an $x$ tolerance centered at $4$, we
-must choose $\delta$ to be the smaller of the two quantities:
-\[
-\delta\le 4\varepsilon-\varepsilon^2
-\qquad \text{or} \qquad
-\delta\le 4\varepsilon+\varepsilon^2.
-\]
-Therefore the appropriate choice is
-\[
-\delta\le 4\varepsilon-\varepsilon^2.
-\]
-Since $\varepsilon>0$, the minimum is $\delta \le 4\varepsilon-\varepsilon^2$.
-Thus the formula is: given an $\varepsilon$, set
-\[
-\delta \le 4\varepsilon-\varepsilon^2.
-\]
-
-We can check this against our previous values.
-If $\varepsilon=0.5$, then the formula gives
-\[
-\delta \le 4(0.5)-(0.5)^2=1.75,
-\]
-and if $\varepsilon=0.01$, then the formula gives
-\[
-\delta \le 4(0.01)-(0.01)^2=0.0399.
-\]
-
-So, given any $\varepsilon>0$, choose $\delta \le 4\varepsilon-\varepsilon^2$.
-Then if $|x-4|<\delta$ (and $x\neq 4$), we have
-\[
-|f(x)-2|<\varepsilon,
-\]
-satisfying the definition of the limit. Therefore we have shown formally that
-\[
-\lim_{x\to 4}\sqrt{x}=2.
-\]
-Actually, this is a bit inconvenient if $\varepsilon\ge 4$, since then
-$4\varepsilon-\varepsilon^2 \le 0$. Although $\varepsilon$ is usually thought
-of as small, this case can still occur. To avoid this issue, one may simply choose
-\[
-\delta=\min\{1,\,4\varepsilon-\varepsilon^2\}
-\]
-when $0<\varepsilon<4$, and take $\delta=1$ when $\varepsilon\ge 4$.
 \end{example}
 
 \begin{example}
@@ -616,5 +544,5 @@ Thus, whenever $0<|x-2|<\delta$, it follows that $|x^2-4|<\varepsilon$. Hence
 \end{proof}
 ~\\
 The above examples are taken from 
-\url{https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_(Apex)/01%3A_Limits/1.02%3A_Epsilon-Delta_Definition_of_a_Limit}. 
+\href{https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_(Apex)/01\%3A_Limits/1.02\%3A_Epsilon-Delta_Definition_of_a_Limit}{APEX Calculus, \(\varepsilon\)--\(\delta\) definition of a limit}.
 For more examples like these, visit the link above.   

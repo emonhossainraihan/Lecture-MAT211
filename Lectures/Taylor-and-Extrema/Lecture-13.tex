@@ -1,6 +1,6 @@
 \newpage
-\section{Lecture-13}
-\subsection{Taylor Series}
+\section{Taylor Series}
+\subsection{Taylor polynomials and remainders}
 
 \begingroup
 \colorlet{taylorblue}{blue!60!black}
@@ -67,6 +67,16 @@ respectively, compared with \(e^{0.2}\approx 1.221403\).
 \end{center}
 \end{example}
 
+\begin{example}[A smooth function with zero Maclaurin series]
+Set \(f(0)=0\) and \(f(x)=e^{-1/x^2}\) for \(x\ne0\). Away from zero,
+each derivative has the form \(P(1/x)e^{-1/x^2}\) for some polynomial
+\(P\). These expressions tend to zero faster than any power of \(|x|\).
+Successive difference quotients at zero therefore give
+\(f^{(j)}(0)=0\) for every \(j\). The Maclaurin series is identically zero.
+Since \(f(x)>0\) whenever \(x\ne0\), the series fails to recover \(f\)
+on any interval around zero.
+\end{example}
+
 \newpage
 \subsubsection*{Taylor expansion as a translation operator}
 
@@ -105,7 +115,9 @@ A shift by \(a\) is exactly \(N\) successive shifts by \(a/N\), so
 \end{tikzpicture}
 \end{center}
 
-Replacing each short shift by its first-order approximation suggests
+Suppose \(f\) is a polynomial or its Taylor series at \(x\) converges
+absolutely to \(f(x+a)\). Replacing each short shift by its first-order
+approximation then gives
 \[
     f(x+a)=\lim_{N\to\infty}
     \left[\left(I+\frac{a}{N}D_x\right)^N f\right](x)

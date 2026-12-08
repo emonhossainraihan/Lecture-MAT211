@@ -1,6 +1,6 @@
 \newpage
-\section{Lecture-14}
-\subsection{Local Extrema and the Second Derivative Test}
+\section{Local Extrema and the Hessian}
+\subsection{The Second Derivative Test}
 
 \begingroup
 \colorlet{taylorblue}{blue!60!black}
@@ -149,6 +149,7 @@ These two directions display the saddle.
 \end{tikzpicture}
 \end{center}
 
+\newpage
 \subsubsection*{When the determinant is zero}
 
 When \(D=0\), the Hessian is singular, so its quadratic form vanishes
@@ -165,5 +166,18 @@ origin, with different classifications.
 For the last function, the \(x\)-axis gives positive values and the
 \(y\)-axis gives negative ones. Each case therefore requires examining
 the function beyond its quadratic approximation.
+
+\begin{example}[A saddle that requires a curved path]
+Let \(f(x,y)=(y-x^2)(y-2x^2)\). The gradient is zero at the origin.
+The quadratic term is \(y^2\), so the Hessian is singular.
+On \(y=mx\) with \(m\ne0\), the value is \(x^2(m-x)(m-2x)>0\) for
+sufficiently small nonzero \(x\). The two coordinate axes also give
+positive values away from the origin, since \(f(x,0)=2x^4\) and
+\(f(0,y)=y^2\).
+
+Along the parabola \(y=\tfrac32x^2\),
+\(f(x,\tfrac32x^2)=-x^4/4<0\) for \(x\ne0\). Values of both signs
+occur arbitrarily close to the origin, so it is a saddle point.
+\end{example}
 
 \endgroup

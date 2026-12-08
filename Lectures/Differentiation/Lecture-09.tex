@@ -1,5 +1,5 @@
 \newpage
-\section{Lecture-09}
+\section{The Total Derivative and the Jacobian}
 \begin{proposition}
   If the function $f:U\subseteq \R^n \to \R$ is differentiable at $\vec a$, then the partial derivatives 
   $\frac{\partial f}{\partial x_i}(\vec a)$ exists for all $i=1,2,\ldots,n$ and $Df(\vec a)$ is given by the row vector
@@ -172,24 +172,20 @@ D(f^i)(a)[h] = \pi^i\big(Df(a)[h]\big)\qquad\text{for all }h\in\R^k.
 % \end{example}
 % =========================================
 \begin{proposition}
-    If $f: A \subseteq \R^n \rightarrow \R^m$ is differentiable at $x_0$, then $f$ is continuous at $x_0$.
+Let \(U\subseteq\R^n\) be open. If \(f:U\to\R^m\) is differentiable
+at \(a\in U\), then \(f\) is continuous at \(a\).
 \end{proposition}
 \begin{proof}
-    By definition of the derivative of $f$ we know that the limit
-$$
-\lim_{h \rightarrow 0} \frac{|| f(x_0+h) - f(x_0) + D h || }{||h||} = 0,
-$$
-for some linear transformation $D$. Therefore since this limit exists, the following is true:
-$$
-0 = \left( \lim_{h \rightarrow 0} || h ||\right)\left( \lim_{h \rightarrow 0} \frac{|| f(x_0+h) - f(x_0) + D h || }{||h||} \right) = \lim_{h \rightarrow 0} ||f(x_0+h) - f(x_0) + Dh ||.
-$$
-By the triangle inequality,
-$$
-\lim_{h \rightarrow 0}||f(x_0+h) - f(x_0) || \leq \lim_{h \rightarrow 0}||f(x_0+h) - f(x_0) +Dh || + \lim_{h \rightarrow 0}||Dh || =\lim_{h \rightarrow 0}||Dh ||.
-$$
-But since $D$ is linear, it is continuous and $D0=0$, so the lattermost limit is just $0$. Thus $0$ is an upper bound for the limit, but since the norm is always non-negative, this implies that the limit is in fact $0$.
+Put \(D=Df(a)\) and \(R(h)=f(a+h)-f(a)-Dh\).
+Differentiability gives \(\|R(h)\|/\|h\|\to0\), hence \(R(h)\to0\).
+A linear map between finite-dimensional Euclidean spaces satisfies
+\(\|Dh\|\le C\|h\|\) for some constant \(C\). Therefore
+\[
+    0\le \|f(a+h)-f(a)\|\le C\|h\|+\|R(h)\|\longrightarrow0
+    \qquad(h\to0).
+\]
 \end{proof}
-% =======================================
+
 \begin{example}
 \[
 f(x,y,z)=x^2+y^2+z^2.
@@ -285,10 +281,10 @@ D_{\vec v}f(\vec a)=Df(\vec a)(\vec v)=\begin{pmatrix}
 1 & 1\\
 2 & -2
 \end{pmatrix}\begin{pmatrix}
-2\\
-1
+1\\
+0
 \end{pmatrix}=\begin{pmatrix}
-3\\
+1\\
 2
 \end{pmatrix}.
 \]
@@ -376,7 +372,8 @@ f_2(\vec x)\\
 f_m(\vec x)
 \end{pmatrix},
 \]
-the Jacobian matrix of $f$ at a point $x \in \mathbb{R}^n$ is the $(m \times n)$ matrix of first-order partial derivatives:
+at a point \(x\) where all first partial derivatives exist, the
+Jacobian \(J_f(x)\) is the \(m\times n\) matrix of those partial derivatives.
 
 \[
 J_f(x) = \begin{bmatrix}
@@ -390,7 +387,9 @@ Its $(i,j)$-entry is
 \[
 (J_f(x))_{ij}=\frac{\partial f_i}{\partial x_j}(x).
 \]
-It represents the best linear approximation of $f$ near $x$. If $m=1$, the Jacobian is just the row vector of partial derivatives, closely related to the gradient.
+When \(f\) is differentiable at \(x\), this matrix represents the
+linear map \(Df(x)\). The partial derivatives alone determine the candidate
+matrix. Differentiability requires the remainder estimate from Lecture~8.
 \end{definition}
 \begin{theorem}
   If $f$ is differentiable at $\vec a$, then all the partial derivatives of $f$ at $\vec a$ exist and the matrix representing $Df(\vec a)$ is the Jacobian matrix $J_f(\vec a)$.
@@ -399,17 +398,13 @@ It represents the best linear approximation of $f$ near $x$. If $m=1$, the Jacob
   We already proved this in Proposition \ref{total_derivative_matrix}.
 \end{proof}
 \begin{remark}
-  The gradient of a scalar-valued function $f:\R^n\to\R$ is the row vector of partial derivatives, which is the Jacobian matrix in this case.
-  \[
-    \operatorname{grad}f(\vec a)=\nabla f(\vec a)=\begin{pmatrix}
-    \frac{\partial f}{\partial x_1}(\vec a)\\
-    \frac{\partial f}{\partial x_2}(\vec a)\\
-    \vdots\\
-    \frac{\partial f}{\partial x_n}(\vec a)
-    \end{pmatrix}.
-  \]
-  In other words, $\operatorname{grad}f(\vec a)=[Df(\vec a)]^T=\begin{pmatrix}
-    \frac{\partial f}{\partial x_1}(\vec a) & \frac{\partial f}{\partial x_2}(\vec a) & \cdots & \frac{\partial f}{\partial x_n}(\vec a)
-  \end{pmatrix}^T$. The transpose is not as innocent as it looks. geometrically, it is only defined if we are in a space with an inner product. When there
-  is no nature inner product, the vector $\vec \nabla f(\vec a)$ is not natural, unlike the derivative which is a linear transformation depends on no such choices.    
+For differentiable \(f:\R^n\to\R\), the Jacobian \(J_f(a)\) is a row
+vector. The Euclidean gradient is the column vector of the same partial
+derivatives, so
+\[
+    \nabla f(a)=J_f(a)^{\mathsf T},\qquad
+    Df(a)[h]=J_f(a)h=\nabla f(a)\cdot h.
+\]
+The derivative is a linear functional. The gradient is the vector that
+represents that functional using the chosen inner product.
 \end{remark}

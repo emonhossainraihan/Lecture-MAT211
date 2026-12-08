@@ -1,9 +1,9 @@
 \newpage
-\section{Lecture-10}
+\section{The Multivariable Chain Rule}
 \subsection{Chain Rule}
 The chain rule exists for differentiating a function of another
 function. If you want to learn more about the partial
-derivative of functions of functions, check out \url{https://math.stackexchange.com/questions/3266639/notation-for-partial-derivative-of-functions-of-functions/}.
+derivative of functions of functions, check out \href{https://math.stackexchange.com/questions/3266639/notation-for-partial-derivative-of-functions-of-functions/}{this discussion of notation}.
 
 \begin{definition}
     The simplest form of the chain rule is for real-valued functions of one real variable. It states that if $g$ is a function that is differentiable at a point $c$ (i.e.\ the derivative $g'(c)$ exists) and $f$ is a function that is differentiable at $g(c)$, then the composite function $f \circ g$ is differentiable at $c$, and the derivative is
@@ -119,7 +119,24 @@ D(f\circ g)(a) = Df(g(a))\circ Dg(a).
 \end{center}
 \end{theorem}
 \begin{proof}
-    Will be added soon.
+Let \(A=Dg(a)\) and \(B=Df(g(a))\). Set \(u=g(a+h)-g(a)\).
+By differentiability of \(g\), \(u=Ah+r_g(h)\) with
+\(r_g(h)=o(\|h\|)\). Since \(A\) is a bounded linear map,
+\(\|u\|\le C\|h\|\) for all sufficiently small \(h\) and some constant \(C\).
+
+Differentiability of \(f\) at \(g(a)\) gives a remainder
+\(r_f(u)=o(\|u\|)\). Substituting the first approximation into the second
+gives
+\[
+    (f\circ g)(a+h)-(f\circ g)(a)
+    =B(Ah+r_g(h))+r_f(u).
+\]
+Here \(Br_g(h)=o(\|h\|)\) because \(B\) is bounded.
+Also \(r_f(u)=o(\|h\|)\). Indeed, given \(\varepsilon>0\) we have
+\(\|r_f(u)\|\le\varepsilon\|u\|\le\varepsilon C\|h\|\) for sufficiently
+small \(h\), including \(u=0\), where \(r_f(0)=0\).
+The linear term is therefore \(BAh\), so
+\(D(f\circ g)(a)=B\circ A\).
 \end{proof}
 There are three standard forms of the multivariable chain rule, 
 distinguished by the dimensions of the domain and codomain.
@@ -209,11 +226,11 @@ $\mathbb R^n\stackrel{g}{\longrightarrow}\mathbb R^m\stackrel{f}{\longrightarrow
 [
 $\mathbb R^n\stackrel{g}{\longrightarrow}\mathbb R^m\stackrel{f}{\longrightarrow}\mathbb R^l$
 ]
-]]
+]
 \end{forest}
 \end{center}
 \begin{example}
-    The $(x,y)$ coordinates of a rollar coaster at time $t$ are given by $(\cos t, \sin t)$ and its height at
+    The $(x,y)$ coordinates of a roller coaster at time $t$ are given by $(\cos t, \sin t)$ and its height at
     $(x,y)$ is given by $z=x^2y+x+1$. What is its rate of change in height with respect to time at $t$?
     \begin{center}
         \includegraphics[width=\textwidth]{roller-coaster.png}
@@ -240,7 +257,7 @@ $x$
 $y$
 [$t$]
 ]
-]]
+]
 \end{forest}
 \end{center}
 Here, $z$ is a function of $x$ and $y$, and both $x$ and $y$ are functions of $t$. By the multivariable chain rule, we have
@@ -555,7 +572,7 @@ yz^{2}+3ye^{\,3xy-2z}
 &
 xz^{2}+3xe^{\,3xy-2z}
 &
-2xyz-2ze^{\,3xy-2z}
+2xyz-2e^{\,3xy-2z}
 \end{bmatrix},
 \]
 so

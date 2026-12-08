@@ -1,6 +1,6 @@
 \newpage
-\section{Lecture-12}
-\subsection{Implicit Function Theorem}
+\section{The Implicit Function Theorem}
+\subsection{Solving equations locally}
 
 \begingroup
 \colorlet{iftaccent}{teal!70!black}
@@ -127,6 +127,13 @@ Which implies $\varphi$ is strictly increasing. In Calculus-I, we know that any 
 But since $\varphi$ is strictly increasing, it has exactly one real root. So we can write $y=f(x)$ locally near any point $(x_0,y_0)$, give me 
 $x_0$, we can find a unique $y_0$ such that $y_0^5+y_0^3+y_0+x_0=0$. We found a function $y=f(x)$, but $f$ is implicit.       
 \end{example}
+
+\begin{remark}
+The Abel--Ruffini theorem rules out a general formula by radicals for
+arbitrary quintics. In the example above, the strictly increasing function
+\(y\mapsto y^5+y^3+y\) has range \(\R\), so each fixed \(x\) determines
+one real \(y\) by setting this function equal to \(-x\).
+\end{remark}
 
 \begin{example}
 Let \(F(x,y,z)=3x^2y-yz^2-4xz-7\). At \(p=(-1,1,2)\),

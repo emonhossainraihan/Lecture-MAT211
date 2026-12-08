@@ -1,6 +1,6 @@
 \newpage
-\section{Lecture-03}
-\subsection{Sequences and Convergence}
+\section{Sequences and Convergence}
+\subsection{Scalar and vector sequences}
 \begin{definition}[Sequence]
 	A sequence is a function where domain is $\N$.
 \end{definition}
@@ -26,26 +26,23 @@
 	Show that $x_n$ converges.
 \end{example}
 \begin{proof}
-	First, note that $x_n>=0$ for all $n \in \N$. Because, $x_0>0$ and for induction, if we assume that $x_n>0$ then, \[ x_{n+1}= \dfrac{1}{2}\left( x_{n} + \frac{2}{x_{n}}\right)> 0\] since all the terms in left side is positive.
-
-	Then note that, if you start abouve $\sqrt{2}$ you stay above and decrease. Refer to the picture below for an example.
-	\begin{center}
-		\includegraphics[scale=0.5]{bounded-1.png}\\
-	\end{center}
-	Next, to rigorously proof that the limit exists. We can do so by proving this sequence to be monotone and bounded. We can prove that by testing both cases $0<x_0 \le \sqrt{2}$ and $0<x_0<\sqrt{2}$.
-	Now, let $(x_n) \rightarrow L$, where $L>0$. Then $(x_{n+1}) \rightarrow L$
-	\begin{align*}
-		L & = \lim_{n\to \infty} x_{n+1}                                      \\
-		  & = \lim_{n \to \infty} \frac{1}{2}\left(x_n + \frac{2}{x_n}\right) \\
-		  & = \lim_{n \to \infty} \frac{x_n}{2} + \frac{1}{x_n}               \\
-		  & = \frac{L}{2} + \frac{1}{L}
-	\end{align*}
-	This gives us,
-	\begin{align*}
-		L                                                             = \frac{L}{2} + \frac{1}{L}
-		\implies \frac{L}{2}  =\frac{1}{L}                \implies L  = \sqrt{2}
-	\end{align*}
-	Hence, the given sequence converges to $\sqrt{2}$.
+Every term is positive by induction. For \(x_n>0\),
+\[
+    x_{n+1}-\sqrt{2}
+    =\frac{(x_n-\sqrt{2})^2}{2x_n}\ge 0.
+\]
+In particular, \(x_1\ge\sqrt{2}\) for every \(x_0>0\). The figure
+illustrates what happens once the sequence is above \(\sqrt{2}\).
+\begin{center}
+    \includegraphics[scale=0.5]{bounded-1.png}
+\end{center}
+For \(n\ge 1\),
+\[
+    x_{n+1}-x_n=\frac{2-x_n^2}{2x_n}\le 0.
+\]
+Thus the tail is nonincreasing and bounded below by \(\sqrt{2}\).
+It converges to some \(L\ge\sqrt{2}\). Taking limits in the
+recurrence gives \(L=\tfrac12(L+2/L)\), so \(L^2=2\) and \(L=\sqrt{2}\).
 \end{proof}
 \begin{definition}[Convergent sequence; limit of sequence for $\R^n$ Space]
 	A sequence $i \rightarrow a_i$ of points $\R^n$ converges to $a \in \R^n$ if

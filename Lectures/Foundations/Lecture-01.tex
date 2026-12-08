@@ -1,4 +1,4 @@
-\section{Lecture-01}
+\section{The Derivative as a Linear Approximation}
 
 \textbf{Question:} what did we mean by the derivative $f'(a)$?\\
 \textbf{Answer:} Let \textcolor{red}{$U$ be an open subset} of $\mathbb R$ and $f:U\rightarrow \mathbb R$ a function. Then $f$ is differentiable at $a$, with derivative $m$, if and only if
@@ -8,7 +8,11 @@
 \end{equation}
 $(*):$ linear function of $\Delta x=h$.\\
 \textbf{Question:} Why impose the domain $U$ that needs to be an open set?\\ 
-\textbf{Answer:} Write the answer.\\
+\textbf{Answer.} If \(a\in U\) and \(U\) is open, some interval
+\((a-r,a+r)\) lies in \(U\). Thus \(f(a+h)\) is defined for every
+sufficiently small \(h\), positive or negative. The same idea in several
+variables lets us take small steps in every direction. At an endpoint one
+can instead ask for a one-sided derivative.\\
 The function $mh$ that multiplies $h$ by the derivative $m$ is thus a linear function of the change in $x$. This definition emphasizes the idea that a function $f$ is differentiable at a point $a$ if the increment $\Delta f$ to the function is well approximated by a linear function of the increment $h$ to the variable, this linear function is $f'(a)h$. Let's see how we can confirm that:\\
 Suppose $f(x)$ is our desired function and we want to approximate the function in the neighborhood at $x=a$. For this purpose, we will draw several straight lines through the point $(a,f(a))$ and see which line approximates the function best. Here, the best means, the linear line should approximate the function well at $x=a+h$. Suppose the slope of that linear function is $m$.   
 \begin{center}

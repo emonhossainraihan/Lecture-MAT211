@@ -1,6 +1,6 @@
 \newpage
-\section{Lecture-11}
-\subsection{Inverse Function Theorem}
+\section{The Inverse Function Theorem}
+\subsection{Local and global inverses}
 The phrase \emph{inverse function} appears first in elementary mathematics in a set-theoretic form: a function
 \[
 f:X\to Y
@@ -103,7 +103,7 @@ D(f^{-1})(f(a))=(Df(a))^{-1}.
 \end{theorem}
 The theorem says that invertibility of the derivative at one point forces invertibility of the nonlinear map on small neighborhoods.
 
-\textbf{Proof:} We followed the proof in \url{https://www.dpmms.cam.ac.uk/~cmw50/resources/M2PM1/M2PM1.pdf}, page-89. 
+For the proof, see page 89 of the \href{https://www.dpmms.cam.ac.uk/~cmw50/resources/M2PM1/M2PM1.pdf}{analysis course notes}.
 \section*{Exercises}
 \begin{example}[A linear map]
 Let
@@ -141,33 +141,28 @@ so
 \[
 \det Df(r,\theta)=r.
 \]
-For \(r>0\), this is nonzero. Hence \(f\) is locally invertible wherever \(r>0\). However, \(f\) is not globally injective, because \(\theta\) and \(\theta+2\pi\) determine the same point. Now, we 
-can compute the derivative of the inverse function without even finding the inverse function explicitly, 
+For \(r>0\), the Jacobian determinant is nonzero, so local inverses
+exist. To choose a branch, restrict to \(r>0\) and
+\(-\pi/2<\theta<\pi/2\). This maps bijectively onto \(x>0\), with
+\[
+    f^{-1}(x,y)=\bigl(\sqrt{x^2+y^2},\,\arctan(y/x)\bigr).
+\]
+Writing \((r,\theta)=f^{-1}(x,y)\), the inverse function theorem gives
 \begin{align*}
-    D(f^{-1})&=(Df)^{-1}\\
-    &= \begin{pmatrix}
-\cos\theta & -r\sin\theta\\
-\sin\theta & r\cos\theta
-\end{pmatrix}^{-1}\\
+D(f^{-1})(x,y)
 &=\begin{pmatrix}
-    \cos\theta & \sin\theta\\
-    -\frac{\sin\theta}{r}& \frac{\cos\theta}{r}
+    \cos\theta & \sin\theta\\[2pt]
+    -\sin\theta/r & \cos\theta/r
 \end{pmatrix}\\
 &=\begin{pmatrix}
-    \frac{x}{\sqrt{x^2+y^2}}&\frac{y}{\sqrt{x^2+y^2}}\\
-    -\frac{-y}{x^2+y^2}& \frac{x}{x^2+y^2}
-\end{pmatrix} 
+    x/\sqrt{x^2+y^2}&y/\sqrt{x^2+y^2}\\[2pt]
+    -y/(x^2+y^2)&x/(x^2+y^2)
+\end{pmatrix}.
 \end{align*}
-This match with the derivative of the inverse function, which can be computed by implicit differentiation.
-$$
-f^{-1}\begin{pmatrix}
-    x\\y
-\end{pmatrix}=\begin{pmatrix}
-    \sqrt{x^2+y^2}\\ 
-    \tan^{-1}\frac{y}{x}
-\end{pmatrix}
-$$
-Use this inverse function to compute the derivative $D(f^{-1})$.
+Differentiating the displayed formula for the inverse gives the same
+entries. Around any other point with \(r>0\), choose an interval of
+angles centered at a representative angle for that point. The inverse
+function theorem then gives a local angle branch there as well.
 \end{example}
 
 \begin{example}[A smooth bijection with non-smooth inverse]
@@ -212,11 +207,10 @@ So the map is locally invertible away from \((0,0)\), but it fails precisely at 
 \end{example}
 
 \begin{example}
-Consider the map
+On the domain \(U=\{(x,y,z)\in\R^3:x+y+z+1\ne0\}\),
+consider the map \(f:U\to\R^3\) given by
 \[
-f:\mathbb{R}^3\setminus\{(x,y,z):x+y+z+1=0\}\to\mathbb{R}^3,
-\qquad
-f(x,y,z)=\left(\frac{x}{x+y+z+1},\frac{y}{x+y+z+1},\frac{z}{x+y+z+1}\right).
+    f(x,y,z)=\frac{1}{x+y+z+1}(x,y,z).
 \]
 
 \begin{itemize}

@@ -1,5 +1,5 @@
 \newpage
-\section{Lecture-07}
+\section{Partial and Directional Derivatives}
 From our first lecture, we have seen the general definition of 
 derivative of a function. 
 \begin{definition}
@@ -28,7 +28,10 @@ function $f$ of two variables $x$ and $y$.
 For get a clear understanding have a look the figure 1.1 from \cite{shifrin}, chapter 3, section 1.
 \begin{example}
     Given that $f(x,y) = x^2+2y$, find $\frac{\partial f}{\partial x}\begin{pmatrix} a \\ b \end{pmatrix}$ and $\frac{\partial f}{\partial y}\begin{pmatrix} a \\ b \end{pmatrix}$.\\
-    \textbf{Answer:} We have shown it in the classroom.
+    \textbf{Solution.} Along \(y=b\), the difference quotient is
+    \(\big((a+h)^2-a^2\big)/h=2a+h\), which tends to \(2a\).
+    Along \(x=a\), the quotient is \(2k/k=2\). Thus
+    \(f_x(a,b)=2a\) and \(f_y(a,b)=2\).
 \end{example}
 More generally, if \(U \subset \mathbb{R}^n\) is open and \(a \in U\), we define the \(j^{\text{th}}\) partial derivative of
 \[
@@ -82,8 +85,13 @@ z
 \end{array}\right].
 \]
 What is the directional derivative \(D_{\mathbf{v}}f(a)\)?\\
-\textbf{Approach-01:} We have shown it in the classroom using the definition.\\
-\textbf{Approach-02:}
+\textbf{Approach 1.} In the difference quotient, substituting \(a+t\mathbf v\)
+and expanding gives
+\[
+    \frac{f(a+t\mathbf v)-f(a)}{t}
+    =-1+8t+12t^2+\frac{e^{10t}-1}{t}\longrightarrow 9.
+\]
+\textbf{Approach 2.}
 We define \(\varphi:\mathbb{R}\to\mathbb{R}\) by \(\varphi(t)=f(a+t\mathbf{v})\). Note that
 \[
 \varphi'(0)
@@ -153,8 +161,22 @@ f(x,y) = \begin{cases}
 \end{cases}.
 \]
 Calculate the mixed partial derivatives $f_{xy}=\frac{\partial^2 f}{\partial x \partial y}$ and $f_{yx}=\frac{\partial^2 f}{\partial y \partial x}$ at the origin.
-And show that $f_{xy}(0,0) \neq f_{yx}(0,0)$.\\
-\textbf{Answer:} We have shown it in the classroom.
+Show that \(f_{xy}(0,0)\) and \(f_{yx}(0,0)\) differ.
+
+\textbf{Solution.} Since \(f(x,0)=f(0,y)=0\), taking the partial
+derivatives along the axes gives
+\[
+    f_y(x,0)=x,\qquad f_x(0,y)=-y.
+\]
+For example, for \(x\ne0\) the quotient \(f(x,k)/k\) tends to
+\(x(x^2-0)/(x^2+0)=x\). The same calculation with \(f(h,y)/h\)
+gives \(-y\) for \(y\ne0\). At the origin both first partials are
+zero, so the displayed identities hold there too. Differentiating
+these identities, with the order of subscripts defined above, gives
+\[
+    f_{xy}(0,0)=\partial_x(f_y)(0,0)=1,\qquad
+    f_{yx}(0,0)=\partial_y(f_x)(0,0)=-1.
+\]
 \end{example}
 The most surprising fact about second order partial derivatives is that, under mild conditions, the order of differentiation does not matter. In other words, if \(f : U \to \mathbb{R}\) is a function where \(U \subset \mathbb{R}^n\) is open, then
 \[
@@ -164,5 +186,5 @@ The most surprising fact about second order partial derivatives is that, under m
 \qquad
 i, j = 1, \ldots, n,
 \]
-provided the second order partial derivatives are continuous at the point in question. This result is known as \emph{Clairaut's theorem} or \emph{Schwarz's theorem}.
+for example whenever \(f\) is \(C^2\) on a neighborhood of the point in question. This result is known as \emph{Clairaut's theorem} or \emph{Schwarz's theorem}.
 

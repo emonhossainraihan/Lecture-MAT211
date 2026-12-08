@@ -1,5 +1,5 @@
 \newpage
-\section{Lecture-08}
+\section{Differentiability and the Total Derivative}
 \subsection{Directional Derivative (contd.)}
 \begin{problem}
   If $T(\vec x)$ is a linear transformation, then find the directional derivative of $T(\vec x)$ at $\vec x=\vec a$ in the direction $\vec{v}$.
@@ -47,14 +47,16 @@ D_{\vec v}f(0,0)
 =\lim_{t\to 0}\frac{\frac{t^3a^3}{t^2(a^2+b^2)}}{t}
 =\frac{a^3}{a^2+b^2}.
 \]
-Equivalently, if \(\vec u=(u_1,u_2)\) is a unit direction, then
+For a unit vector \(u=(u_1,u_2)\), this simplifies to \(D_u f(0,0)=u_1^3\).
+In particular, the vertical direction gives zero. The formula for general
+directions gives
 \[
-D_{\vec u}f(0,0)=\frac{u_1^3}{u_1^2+u_2^2}=u_1^3\neq 0.
+    D_{e_1}f(0,0)=1,\qquad D_{e_2}f(0,0)=0,\qquad
+    D_{e_1+e_2}f(0,0)=\tfrac12.
 \]
-But still $f$ is not differentiable at $(0,0)$, see \url{https://math.stackexchange.com/a/3057145/1167703}.\\~\\  
-\textbf{Question:} Does the existence of all directional derivatives at a point imply the existence of the total derivative at that point? The answer is no, as shown by the above example. The function $f$ has all directional derivatives at $(0,0)$, but it is not differentiable at $(0,0)$ because the limit in the definition of differentiability does not exist.
-
-% =============================================================================
+If a total derivative \(L\) existed, substitution of \(h=tv\) in
+\(f(h)-f(0)=Lh+o(\|h\|)\) would give \(D_v f(0,0)=Lv\). The three
+values above violate additivity, so no such linear map exists.
 
 \subsection{Total Derivative}
 \begin{definition}
@@ -416,7 +418,7 @@ b & a\\
   For more interesting example related with matrix algebra can be found in Hubbard \cite{hubbard} (Example 1.7.17 and proposition 1.7.18).
 \end{remark}
 
-\subsection{Tangent Space for $\mathbb R^2$ (Optional)}
+\subsection{Tangent Vectors as Derivations (Optional)}
 For a \emph{fixed} direction $v$, the directional derivative at $p$ defines a map
 \[
 D_v\big|_p: C^\infty(\mathbb{R}^2)\longrightarrow \mathbb{R},
@@ -430,17 +432,11 @@ D_v(fg)(p)=f(p)\,D_v g(p)+g(p)\,D_v f(p),
 so $D_v|_p$ is a \emph{derivation at $p$} (the ``tangent vector as operator'' viewpoint).
 
 \begin{definition}
-A derivation is a linear map
+A derivation at \(p\) is a linear map
+\(X:C^\infty(\R^2)\to\R\) satisfying the pointwise Leibniz rule
 \[
-X : C^\infty(\mathbb R^2) \to \mathbb{R}
+    X(fg)=f(p)X(g)+g(p)X(f).
 \]
-acting on smooth functions, satisfying the
-Leibniz rule:
-\[
-X(fg) = X(f)g + fX(g).
-\]
-It generalizes the concept of a tangent vector as an operator, mapping a
-function to its directional derivative at a specific point or over a region.
 \end{definition}
 
 \medskip
