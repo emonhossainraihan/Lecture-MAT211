@@ -16,7 +16,7 @@ In Lecture~14, we will use this term to classify critical points.
 To approximate \(f(a+h)\), choose a polynomial
 \(P_m(h)=c_0+c_1h+\cdots+c_mh^m\) whose value and first \(m\) derivatives
 at \(h=0\) agree with those of \(f(a+h)\).
-Since \(P_m^{(j)}(0)=j!c_j\), matching the derivatives gives
+Matching the derivatives gives
 \(c_j=f^{(j)}(a)/j!\).
 
 \begin{theorem}[Taylor's theorem in one variable]
@@ -149,12 +149,15 @@ series converges to the translated value, this gives
     f(x+a,y+b)
     &=\bigl(e^{a\partial_x+b\partial_y}f\bigr)(x,y)\\
     &=\left[\left(I+a\partial_x+b\partial_y
-       +\frac{1}{2!}
-        (a^2\partial_x^2+2ab\,\partial_x\partial_y+b^2\partial_y^2)
-       +\cdots\right)f\right](x,y).
+       +\underbrace{\frac{1}{2!}
+        (a^2\partial_x^2+2ab\,\partial_x\partial_y+b^2\partial_y^2)}_{SS}
+       +\cdots\right)f\right](x,y)\\
+    &= f(x,y)+a\partial_x f(x,y)+b\partial_y f(x,y)\\
+    &\quad+\frac12a^2\partial_x^2 f(x,y)
+        +ab\partial_x\partial_y f(x,y)+\frac12b^2\partial_y^2 f(x,y)+\cdots.
 \end{aligned}
 \]
-The mixed term in \(L^2\) comes from the two products
+The mixed term in \(SS\) comes from the two products
 \(ab\,\partial_x\partial_y\) and \(ab\,\partial_y\partial_x\).
 For \(C^2\) functions the mixed partials agree, giving \(2abf_{xy}\)
 when the operator acts on \(f\).
@@ -163,7 +166,7 @@ when the operator acts on \(f\).
 \emph{Derivation of multivariable Taylor series} on Mathematics Stack Exchange.\par
 \noindent\url{https://math.stackexchange.com/a/3127907/803654}\par}
 
-\subsubsection*{Taylor expansion in several variables}
+\subsubsection*{Taylor expansion using Hessian matrices}
 
 Let \(f\) be a scalar function on an open subset of \(\R^n\), let
 \(\mathbf p\) be a point in its domain, and let \(\mathbf h\) be a small
@@ -204,72 +207,112 @@ In two variables the quadratic term is
 \(\tfrac12\bigl(f_{xx}(\mathbf p)h^2+2f_{xy}(\mathbf p)hk+f_{yy}(\mathbf p)k^2\bigr)\).
 \end{theorem}
 
-\begin{proof}
-Taylor's theorem applied to \(g\) gives
-\(g(1)=g(0)+g'(0)+\tfrac12 g''(\theta)\) for some \(0<\theta<1\).
-Replacing \(H_f(\mathbf p+\theta\mathbf h)\) by \(H_f(\mathbf p)\)
-therefore leaves the remainder
-\[
-    R_2(\mathbf h)
-    =\tfrac12\mathbf h^{\mathsf T}
-        \bigl(H_f(\mathbf p+\theta\mathbf h)-H_f(\mathbf p)\bigr)\mathbf h .
-\]
-The matrix entries tend to zero by continuity. Since
-\(\lvert h_i h_j\rvert\le\lVert\mathbf h\rVert^2\), the ratio
-\(R_2(\mathbf h)/\lVert\mathbf h\rVert^2\) tends to zero as
-\(\mathbf h\to\mathbf 0\).
-\end{proof}
-
-The same line-segment argument gives higher-order approximations.
-For fixed \(\mathbf h\), write
-\(\mathcal D_{\mathbf h}=\sum_{i=1}^n h_i\,\partial/\partial x_i\).
-Since \(g^{(j)}(t)=\mathcal D_{\mathbf h}^{\,j}f(\mathbf p+t\mathbf h)\),
-Taylor's theorem for \(C^{m+1}\) functions gives
-\[
-    f(\mathbf p+\mathbf h)
-    =\sum_{j=0}^{m}\frac{\mathcal D_{\mathbf h}^{\,j}f(\mathbf p)}{j!}
-    +\frac{\mathcal D_{\mathbf h}^{\,m+1}f(\mathbf p+\theta\mathbf h)}{(m+1)!},
-    \qquad 0<\theta<1.
-\]
-Here \(\mathcal D_{\mathbf h}^{\,0}f=f\). Each application contributes
-one power of the displacement components.
-
 \newpage
 \subsubsection*{Worked Taylor expansions}
 
-\begin{example}[Expanding \(e^x\cos y\) at the origin]
-The first and second partial derivatives are
+The base point \((x_0,y_0)\) stays fixed. The numbers \(a\) and \(b\)
+are the displacements, so the point where we want to approximate
+\(f\) is \((x_0+a,y_0+b)\).
+
+\begin{example}[Substituting the partial derivatives of \(e^x\cos y\)]
+Find the second-order Taylor expansion of \(f(x,y)=e^x\cos y\) at
+\(p=(0,0)\).
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
+\item \textbf{Compute the first and second partial derivatives.}
+In an \(x\)-derivative, the trigonometric factor is constant. In a
+\(y\)-derivative, \(e^x\) is constant. Thus
+\begin{align*}
+f_x(x,y)&=e^x\cos y, &
+f_y(x,y)&=-e^x\sin y,\\
+f_{xx}(x,y)&=\frac{\partial}{\partial x}(e^x\cos y)=e^x\cos y,\\
+f_{xy}(x,y)&=\frac{\partial}{\partial y}(e^x\cos y)=-e^x\sin y,\\
+f_{yy}(x,y)&=\frac{\partial}{\partial y}(-e^x\sin y)=-e^x\cos y.
+\end{align*}
+
+\item \textbf{Evaluate at the base point.}
+Since \(e^0=1\), \(\cos 0=1\), and \(\sin 0=0\),
+\begin{align*}
+f(p)&=1,      & f_x(p)&=1,  & f_y(p)&=0,\\
+f_{xx}(p)&=1, & f_{xy}(p)&=0, & f_{yy}(p)&=-1.
+\end{align*}
+
+\item \textbf{Substitute into the Taylor formula.}
+The displaced point is \((a,b)\). Keep all six terms before simplifying:
+\begin{align*}
+P_2(a,b)
+ &=f(p)+a f_x(p)+b f_y(p)\\
+ &\quad+\frac12 a^2 f_{xx}(p)+ab f_{xy}(p)+\frac12 b^2 f_{yy}(p)\\
+ &=1+a(1)+b(0)+\frac12 a^2(1)+ab(0)+\frac12 b^2(-1)\\
+ &=1+a+\frac{a^2-b^2}{2}.
+\end{align*}
+The \(b\) and \(ab\) terms vanish because their derivative coefficients
+are zero at \(p\). Hence
 \[
-\begin{aligned}
-    f_x&=e^x\cos y,& f_y&=-e^x\sin y,\\
-    f_{xx}&=e^x\cos y,& f_{xy}&=-e^x\sin y,& f_{yy}&=-e^x\cos y .
-\end{aligned}
+\boxed{e^a\cos b=1+a+\frac{a^2-b^2}{2}+o(a^2+b^2)}
+\qquad\text{as }(a,b)\to(0,0).
 \]
-At the origin, \(f=1\), \(\nabla f=(1,0)\), and the Hessian has diagonal
-entries \(1,-1\) and mixed entry \(0\). Thus
-\[
-    e^x\cos y=1+x+\frac{x^2-y^2}{2}+o(x^2+y^2).
-\]
-Multiplying the Maclaurin series for \(e^x\) and \(\cos y\) and retaining
-terms of total degree at most two gives the same polynomial.
+Multiplying the one-variable Maclaurin series for \(e^a\) and \(\cos b\)
+and keeping terms of total degree at most two gives the same polynomial.
+\end{enumerate}
 \end{example}
 
-\begin{example}[Expanding \(x^2y\) about \((1,2)\)]
-At \((1,2)\), the function has value \(2\), gradient \((4,1)\), and second
-partials \(f_{xx}=4\), \(f_{xy}=2\), \(f_{yy}=0\). Its quadratic
-approximation is \(2+4h+k+2h^2+2hk\). Direct expansion gives
+\newpage
+\begin{example}[Using the Hessian of \(x^2y\) at \((1,2)\)]
+Let \(f(x,y)=x^2y\), with base point \(p=(1,2)\) and displacement
+\(\mathbf h=\begin{pmatrix}a\\ b\end{pmatrix}\). We want to approximate
+\(f(1+a,2+b)\).
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
+\item \textbf{Compute the constant and linear terms.}
+The first derivatives are \(f_x=2xy\) and \(f_y=x^2\). At \(p\) this gives
 \[
-    (1+h)^2(2+k)=2+4h+k+2h^2+2hk+h^2k.
+f(p)=1^2(2)=2,\qquad
+\nabla f(p)=(2\cdot1\cdot2,\,1^2)=(4,1).
 \]
-The exact remainder is \(h^2k\). Since
-\(\lvert h^2k\rvert/(h^2+k^2)\le |k|\to 0\), the remainder is of smaller
-order than the quadratic scale. The \(2hk\) term captures an effect of
-changing both variables that disappears on either coordinate axis in
-the displacement plane.
+Thus the linear term is \(\nabla f(p)\cdot\mathbf h=4a+b\).
+
+\item \textbf{Compute and evaluate the Hessian.}
+Differentiating the first partials again gives
+\begin{align*}
+f_{xx}&=\frac{\partial}{\partial x}(2xy)=2y, &
+f_{xy}&=\frac{\partial}{\partial y}(2xy)=2x,\\
+f_{yx}&=\frac{\partial}{\partial x}(x^2)=2x, &
+f_{yy}&=\frac{\partial}{\partial y}(x^2)=0.
+\end{align*}
+Place these entries in the Hessian and substitute \((x,y)=(1,2)\):
+\[
+H_f(x,y)=\begin{pmatrix}2y&2x\\2x&0\end{pmatrix},
+\qquad H_f(p)=\begin{pmatrix}4&2\\2&0\end{pmatrix}.
+\]
+
+\item \textbf{Multiply out the quadratic term.}
+First multiply the Hessian by the displacement column:
+\[
+H_f(p)\mathbf h=\begin{pmatrix}4&2\\2&0\end{pmatrix}
+                 \begin{pmatrix}a\\b\end{pmatrix}
+               =\begin{pmatrix}4a+2b\\2a\end{pmatrix}.
+\]
+Now multiply on the left by the displacement row:
+\begin{align*}
+\frac12\mathbf h^{\mathsf T}H_f(p)\mathbf h
+ &=\frac12\bigl[a(4a+2b)+b(2a)\bigr]\\
+ &=\frac12(4a^2+2ab+2ab)=2a^2+2ab.
+\end{align*}
+The two off-diagonal entries each contribute \(2ab\) before multiplying
+by \(\tfrac12\), giving the same mixed term \(ab f_{xy}(p)=2ab\) as in
+the partial derivative formula.
+
+\item \textbf{Assemble and verify the expansion.}
+Adding the constant, linear, and quadratic terms gives
+\[
+\boxed{P_2(a,b)=2+4a+b+2a^2+2ab.}
+\]
+Direct multiplication shows precisely what was omitted:
+\[
+(1+a)^2(2+b)=(1+2a+a^2)(2+b)=P_2(a,b)+a^2b.
+\]
+The remainder \(a^2b\) has total degree three. Indeed,
+\(\lvert a^2b\rvert/(a^2+b^2)\le |b|\to 0\) as \((a,b)\to(0,0)\).
+\end{enumerate}
 \end{example}
 
-\smallskip
-{\small\noindent The source handout credits \emph{Multivariable Calculus 16:
-Taylor's Theorem} by The Bright Side of Mathematics for its treatment of
-Taylor approximation.\par}
 \endgroup
