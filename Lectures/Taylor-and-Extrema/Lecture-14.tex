@@ -96,30 +96,121 @@ has sign determined by \(Ah^2\).
 
 \subsubsection*{Classifying critical points}
 
+In each example, first solve \(f_x=f_y=0\). Then evaluate the Hessian
+at the critical point. Its determinant \(D=f_{xx}f_{yy}-f_{xy}^2\)
+tells us which part of the test to use. When \(D>0\), use the sign of
+\(f_{xx}\) to distinguish a minimum from a maximum.
+
 \begin{example}[Strict local minimum]
-For \(f(x,y)=x^2+xy+y^2\), the equations \(2x+y=0\) and \(x+2y=0\)
-give the only critical point \((0,0)\).
-Here \(A=2\), \(B=1\), \(C=2\), and \(D=3>0\). Since \(A>0\),
-the origin is a strict local minimum. Completing the square gives
-\(f(x,y)=(x+y/2)^2+3y^2/4\).
+Let \(f(x,y)=x^2+xy+y^2\).
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
+\item \textbf{Find the first partial derivatives.}
+When differentiating with respect to \(x\), treat \(y\) as constant,
+and vice versa:
+\begin{align*}
+f_x &= 2x+y+0=2x+y,\\
+f_y &= 0+x+2y=x+2y.
+\end{align*}
+
+\item \textbf{Solve for the critical points.}
+From \(2x+y=0\) we get \(y=-2x\). Substitute into \(x+2y=0\):
+\[
+x+2(-2x)=x-4x=-3x=0.
+\]
+Thus \(x=0\) and \(y=-2(0)=0\). The only critical point is
+\((0,0)\), where \(f(0,0)=0\).
+
+\item \textbf{Compute the Hessian and its determinant.}
+Differentiating the first partials gives
+\begin{align*}
+f_{xx}&=\frac{\partial}{\partial x}(2x+y)=2,\\
+f_{xy}&=\frac{\partial}{\partial y}(2x+y)
+       =f_{yx}=\frac{\partial}{\partial x}(x+2y)=1,\\
+f_{yy}&=\frac{\partial}{\partial y}(x+2y)=2.
+\end{align*}
+The entries are constant, so at the origin
+\[
+H_f(0,0)=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+\qquad D=(2)(2)-1^2=4-1=3>0.
+\]
+
+\item \textbf{Classify and check.}
+With \(D>0\) and \(f_{xx}=2>0\), \((0,0)\) is a \emph{strict local minimum}.
+\end{enumerate}
 \end{example}
 
 \begin{example}[Strict local maximum]
-For \(f(x,y)=4-x^2+xy-2y^2\), solving \(-2x+y=0\) and \(x-4y=0\)
-gives \((0,0)\). Here \(A=-2\), \(B=1\), \(C=-4\), and \(D=7>0\).
-Since \(A<0\), the origin is a strict local maximum. In fact,
-\(f(x,y)-4=-(x-y/2)^2-7y^2/4\).
+Let \(f(x,y)=4-x^2+xy-2y^2\).
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
+\item \textbf{Find the first partial derivatives.}
+The constant \(4\) contributes zero to both derivatives:
+\begin{align*}
+f_x &= 0-2x+y+0=-2x+y,\\
+f_y &= 0-0+x-4y=x-4y.
+\end{align*}
+
+\item \textbf{Solve for the critical points.}
+From \(-2x+y=0\) we get \(y=2x\). Substitute into \(x-4y=0\):
+\[
+x-4(2x)=x-8x=-7x=0.
+\]
+Thus \(x=0\) and \(y=2(0)=0\). The only critical point is
+\((0,0)\), where \(f(0,0)=4\).
+
+\item \textbf{Compute the Hessian and its determinant.}
+\begin{align*}
+f_{xx}&=\frac{\partial}{\partial x}(-2x+y)=-2,\\
+f_{xy}&=\frac{\partial}{\partial y}(-2x+y)
+       =f_{yx}=\frac{\partial}{\partial x}(x-4y)=1,\\
+f_{yy}&=\frac{\partial}{\partial y}(x-4y)=-4.
+\end{align*}
+Thus
+\[
+H_f(0,0)=\begin{pmatrix}-2&1\\1&-4\end{pmatrix},
+\qquad D=(-2)(-4)-1^2=8-1=7>0.
+\]
+
+\item \textbf{Classify and check.}
+Since \(D>0\) and \(f_{xx}(0,0)=-2<0\), the origin is a
+\emph{strict local maximum}.
+\end{enumerate}
 \end{example}
 
+\newpage
 \begin{example}[Saddle point]
-For \(f(x,y)=x^2+4xy+y^2\), solving \(2x+4y=0\) and \(4x+2y=0\)
-gives \((0,0)\). Even though \(A=C=2>0\), the mixed partial \(B=4\)
-gives \(D=-12<0\). Along either coordinate axis the function is
-positive away from the origin. Along the diagonals we find
+Let \(f(x,y)=x^2+4xy+y^2\).
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
+\item \textbf{Find the first partial derivatives.}
+\begin{align*}
+f_x &= 2x+4y+0=2x+4y,\\
+f_y &= 0+4x+2y=4x+2y.
+\end{align*}
+
+\item \textbf{Solve for the critical points.}
+From \(2x+4y=0\) we get \(x=-2y\). Substitute into \(4x+2y=0\):
 \[
-    f(t,t)=6t^2>0,\qquad f(t,-t)=-2t^2<0 \qquad (t\ne 0).
+4(-2y)+2y=-8y+2y=-6y=0.
 \]
-These two directions display the saddle.
+Thus \(y=0\) and \(x=-2(0)=0\). The only critical point is
+\((0,0)\), where \(f(0,0)=0\).
+
+\item \textbf{Compute the Hessian and its determinant.}
+\begin{align*}
+f_{xx}&=\frac{\partial}{\partial x}(2x+4y)=2,\\
+f_{xy}&=\frac{\partial}{\partial y}(2x+4y)
+       =f_{yx}=\frac{\partial}{\partial x}(4x+2y)=4,\\
+f_{yy}&=\frac{\partial}{\partial y}(4x+2y)=2.
+\end{align*}
+Thus
+\[
+H_f(0,0)=\begin{pmatrix}2&4\\4&2\end{pmatrix},
+\qquad D=(2)(2)-4^2=4-16=-12<0.
+\]
+
+\item \textbf{Classify and check.}
+The negative determinant makes the origin a \emph{saddle point},
+even though \(f_{xx}\) and \(f_{yy}\) are both positive.
+\end{enumerate}
 \end{example}
 
 \begin{center}
@@ -149,9 +240,7 @@ These two directions display the saddle.
 \end{tikzpicture}
 \end{center}
 
-\newpage
 \subsubsection*{When the determinant is zero}
-
 When \(D=0\), the Hessian is singular, so its quadratic form vanishes
 along at least one nonzero direction. Higher-order terms can decide the
 classification. The following functions all have zero Hessian at the
