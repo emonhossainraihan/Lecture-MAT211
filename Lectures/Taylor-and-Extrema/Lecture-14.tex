@@ -102,7 +102,8 @@ tells us which part of the test to use. When \(D>0\), use the sign of
 \(f_{xx}\) to distinguish a minimum from a maximum.
 
 \begin{example}[Strict local minimum]
-Let \(f(x,y)=x^2+xy+y^2\).
+Let \(f(x,y)=x^2+xy+y^2\). Find the critical points and classify them using the Hessian determinant test.\\
+\textbf{Solution:}
 \begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
 \item \textbf{Find the first partial derivatives.}
 When differentiating with respect to \(x\), treat \(y\) as constant,
@@ -140,7 +141,8 @@ With \(D>0\) and \(f_{xx}=2>0\), \((0,0)\) is a \emph{strict local minimum}.
 \end{example}
 
 \begin{example}[Strict local maximum]
-Let \(f(x,y)=4-x^2+xy-2y^2\).
+Let \(f(x,y)=4-x^2+xy-2y^2\). Find the critical points and classify them using the Hessian determinant test.\\
+\textbf{Solution:}
 \begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
 \item \textbf{Find the first partial derivatives.}
 The constant \(4\) contributes zero to both derivatives:
@@ -178,7 +180,8 @@ Since \(D>0\) and \(f_{xx}(0,0)=-2<0\), the origin is a
 
 \newpage
 \begin{example}[Saddle point]
-Let \(f(x,y)=x^2+4xy+y^2\).
+Let \(f(x,y)=x^2+4xy+y^2\). Find the critical points and classify them using the Hessian determinant test.\\
+\textbf{Solution:}
 \begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
 \item \textbf{Find the first partial derivatives.}
 \begin{align*}
@@ -256,17 +259,213 @@ For the last function, the \(x\)-axis gives positive values and the
 \(y\)-axis gives negative ones. Each case therefore requires examining
 the function beyond its quadratic approximation.
 
-\begin{example}[A saddle that requires a curved path]
-Let \(f(x,y)=(y-x^2)(y-2x^2)\). The gradient is zero at the origin.
-The quadratic term is \(y^2\), so the Hessian is singular.
-On \(y=mx\) with \(m\ne0\), the value is \(x^2(m-x)(m-2x)>0\) for
-sufficiently small nonzero \(x\). The two coordinate axes also give
-positive values away from the origin, since \(f(x,0)=2x^4\) and
-\(f(0,y)=y^2\).
+\begin{example}
+Consider the function
+\[
+f(x,y)=(y-x^2)(y-2x^2).
+\]
+Determine the nature of the critical point $(0,0)$. 
+Show that although the function takes positive values along 
+every straight line passing through the origin sufficiently 
+close to it, the origin is a saddle point.
 
-Along the parabola \(y=\tfrac32x^2\),
-\(f(x,\tfrac32x^2)=-x^4/4<0\) for \(x\ne0\). Values of both signs
-occur arbitrarily close to the origin, so it is a saddle point.
+\medskip
+\textbf{Solution:}
+
+\medskip
+\textbf{Step 1: Verify that $(0,0)$ is a critical point.}
+
+Expanding the function, we obtain
+\[
+f(x,y)=y^2-3x^2y+2x^4.
+\]
+
+The first-order partial derivatives are
+\[
+f_x=-6xy+8x^3,\qquad f_y=2y-3x^2.
+\]
+
+At $(0,0)$,
+\[
+f_x(0,0)=0,\qquad f_y(0,0)=0.
+\]
+
+Hence, $(0,0)$ is a critical point.
+
+\medskip
+\textbf{Step 2: Apply the second derivative test.}
+
+The second-order partial derivatives are
+\[
+\begin{aligned}
+f_{xx}&=-6y+24x^2,\\
+f_{xy}&=-6x,\\
+f_{yy}&=2.
+\end{aligned}
+\]
+
+Therefore, the Hessian matrix at the origin is
+\[
+H_f(0,0)=
+\begin{pmatrix}
+0 & 0\\
+0 & 2
+\end{pmatrix}.
+\]
+
+Consequently,
+\[
+D(0,0)=f_{xx}(0,0)f_{yy}(0,0)
+-\left[f_{xy}(0,0)\right]^2=0.
+\]
+
+Thus, the \textbf{second derivative test is inconclusive}.
+
+\medskip
+\textbf{Step 3: Investigate the function along straight-line paths.}
+
+Consider an arbitrary nonvertical straight line $y=mx$ 
+passing through the origin, where $m\neq 0$. Then
+\[
+\begin{aligned}
+f(x,mx)
+&=(mx-x^2)(mx-2x^2)\\
+&=x^2(m-x)(m-2x).
+\end{aligned}
+\]
+
+For any fixed $m\neq 0$, as $x\to 0$,
+\[
+(m-x)(m-2x)\to m^2>0.
+\]
+
+Therefore,
+\[
+f(x,mx)>0
+\]
+for all sufficiently small nonzero $x$.
+
+Similarly, along the coordinate axes,
+\[
+\begin{aligned}
+f(x,0)&=2x^4>0,\qquad x\neq 0,\\
+f(0,y)&=y^2>0,\qquad y\neq 0.
+\end{aligned}
+\]
+
+Since $f(0,0)=0$, examining only straight-line paths 
+might lead us to incorrectly conclude that the origin 
+is a local minimum.
+
+\medskip
+\textbf{Step 4: Investigate the function along a curved path.}
+
+Notice that the function vanishes along the two parabolas
+\[
+y=x^2\qquad \text{and}\qquad y=2x^2.
+\]
+
+Let us choose a path lying between these two parabolas:
+\[
+y=\frac{3}{2}x^2.
+\]
+
+Substituting into the function,
+\[
+\begin{aligned}
+f\left(x,\frac{3}{2}x^2\right)
+&=\left(\frac{3}{2}x^2-x^2\right)
+  \left(\frac{3}{2}x^2-2x^2\right)\\
+&=\left(\frac{1}{2}x^2\right)
+  \left(-\frac{1}{2}x^2\right)\\
+&=-\frac{1}{4}x^4<0,\qquad x\neq 0.
+\end{aligned}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+
+    % Positive region
+    \fill[green!8] (-1.2,-0.5) rectangle (1.2,2.2);
+
+    % Negative regions between the parabolas
+    \fill[red!25]
+    plot[domain=0:1,samples=100] (\x,{\x*\x})
+    -- plot[domain=1:0,samples=100] (\x,{2*\x*\x})
+    -- cycle;
+
+    \fill[red!25]
+    plot[domain=-1:0,samples=100] (\x,{\x*\x})
+    -- plot[domain=0:-1,samples=100] (\x,{2*\x*\x})
+    -- cycle;
+
+    % Coordinate axes
+    \draw[->] (-1.3,0)--(1.3,0) node[right] {$x$};
+    \draw[->] (0,-0.5)--(0,2.3) node[above] {$y$};
+
+    % Boundary parabolas
+    \draw[blue,thick,domain=-1:1,samples=100]
+    plot (\x,{\x*\x});
+
+    \draw[violet,thick,domain=-1:1,samples=100]
+    plot (\x,{2*\x*\x});
+
+    % Curved path
+    \draw[red,thick,dashed,domain=-1:1,samples=100]
+    plot (\x,{1.5*\x*\x});
+
+    % Curve labels
+    \node[blue,right] at (1,1) {$y=x^2$};
+    \node[violet,right] at (1,2) {$y=2x^2$};
+    \node[red,left] at (-1,1.5)
+    {$y=\frac{3}{2}x^2$};
+
+    % Origin
+    \fill (0,0) circle (1pt);
+    \node[below right] at (0,0) {$(0,0)$};
+
+    % Sign labels
+    \node[green!50!black] at (0.4,1.8) {$f>0$};
+    \node[green!50!black] at (-0.7,-0.25) {$f>0$};
+    \node[red] at (0.85,1.05) {\small $f<0$};
+
+\end{tikzpicture}
+
+\small
+\textit{Figure: The function is negative between the two 
+parabolas and positive outside them, except on their 
+boundaries.}
+\end{center}
+
+\medskip
+\textbf{Step 5: Draw the conclusion.}
+
+We have obtained
+\[
+\begin{cases}
+f(x,0)=2x^4>0, & x\neq 0,\\[6pt]
+f\left(x,\dfrac{3}{2}x^2\right)
+=-\dfrac{1}{4}x^4<0, & x\neq 0.
+\end{cases}
+\]
+
+Thus, the function takes both positive and negative 
+values in every neighborhood of $(0,0)$.
+
+Hence,
+\[
+\boxed{(0,0)\text{ is a saddle point.}}
+\]
+
+\medskip
+\noindent
+\textbf{Important observation:}
+When the second derivative test is inconclusive, examining 
+only straight-line paths is not sufficient to establish 
+a local extremum. Even if the function takes larger values 
+along every straight line sufficiently close to a critical 
+point, it may take smaller values along a suitable curved path.
+
 \end{example}
 
 \endgroup
