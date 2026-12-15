@@ -220,28 +220,37 @@ Consider the system
 \]
 Show that the system is locally solvable for \(u,v\) as functions of \(x,y\) near \((1,1,1,1)\), and find a local solution.\\
 \textbf{Solution.}
-Subtract \(2\) from each left-hand side to define \(F_1,F_2\).
-At \(p=(1,1,1,1)\), both equations hold. The Jacobian with respect to
-the proposed dependent variables is
+Let's show that near $(x,y,u,v)=(1,1,1,1)$, we can express $u$ and $v$ as functions of $x$ and $y$.
 \[
-    D_{(u,v)}F
-    =\begin{pmatrix}
-        x+2yvu & yu^2\\
-        3xu^2  & 4y^2v^3
-    \end{pmatrix},\qquad
-    D_{(u,v)}F(p)=\begin{pmatrix}3&1\\3&4\end{pmatrix}.
+\begin{cases}
+F_1(x,y,u,v) &= xu+yvu^2-2\\
+F_2(x,y,u,v) &= xu^3+y^2v^4-2
+\end{cases}
 \]
-The determinant at \(p\) is \(9\). Hence we can solve for \(u,v\) as
-\(C^1\) functions of \(x,y\) near \((1,1)\), with \(u(1,1)=v(1,1)=1\).
-The \(x\) column of the chain-rule equation gives
+Here, \[
+\triangle = \det\begin{pmatrix}
+\frac{\partial F_1}{\partial u} & \frac{\partial F_1}{\partial v}\\
+\frac{\partial F_2}{\partial u} & \frac{\partial F_2}{\partial v}
+\end{pmatrix} = \det\begin{pmatrix}x+2yvu & yu^2\\
+3xu^2 & 4y^2v^3 \end{pmatrix}.
+\]
+Evaluating at the point $(1,1,1,1)$ gives:
+\[\triangle(1,1,1,1) = \det\begin{pmatrix}1+2(1)(1) & 1(1)^2\\
+3(1)(1)^2 & 4(1)^2(1)^3 \end{pmatrix} = \det\begin{pmatrix}3 & 1\\
+3 & 4 \end{pmatrix} = 3\cdot4 - 1\cdot3 = 12 - 3 = 9 \neq 0.\]
+By the implicit function theorem, there exist unique functions \(u=f_1(x,y)\) and \(v=f_2(x,y)\) near the point $(1,1,1,1)$.
+Let's find $\frac{\partial u}{\partial x}(1,1)$:
 \[
-    \begin{pmatrix}3&1\\3&4\end{pmatrix}
-    \begin{pmatrix}u_x(1,1)\\v_x(1,1)\end{pmatrix}
-    =-\begin{pmatrix}u\\u^3\end{pmatrix}\bigg|_p
-    =\begin{pmatrix}-1\\-1\end{pmatrix}.
-\]
-Subtracting the first equation from the second gives \(v_x(1,1)=0\).
-The first equation then gives \(u_x(1,1)=-1/3\).
+\begin{cases}
+    u+x\frac{\partial u}{\partial x}+y\frac{\partial v}{\partial x}u^2+yv\: 2u\frac{\partial u}{\partial x}&=0\\
+    u^3+x\:3u^2\frac{\partial u}{\partial x}+y^2\cdot 4v^3\frac{\partial v}{\partial x}&=0
+\end{cases} \stackrel{x=1,y=1,u=1,v=1}{\implies} 
+\begin{cases}
+    3\frac{\partial u}{\partial x}+\frac{\partial v}{\partial x}&=-1\\
+    3\frac{\partial u}{\partial x}+4\frac{\partial v}{\partial x}&=-1
+\end{cases}
+\]  
+Now, solve the system of equations to find $\frac{\partial u}{\partial x}(1,1)=\frac{3}{5}, \frac{\partial v}{\partial x}(1,1)=-\frac{2}{5}$, $\frac{\partial u}{\partial y}(1,1)=\frac{2}{5}, \frac{\partial v}{\partial y}(1,1)=\frac{3}{5}$.
 \end{example}
 \subsubsection*{Geometry of level sets}
 For the unit sphere, \(F(x,y,z)=x^2+y^2+z^2-1\) has gradient
