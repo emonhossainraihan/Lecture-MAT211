@@ -77,33 +77,601 @@ This leads to the fundamental idea:
 If \(Df(a)\) is invertible, then its action on small balls is easy to visualize: it may stretch, rotate, reflect, or shear, but it does not collapse any direction.
 
 If \(Df(a)\) is singular, then some infinitesimal direction is flattened, and local invertibility may fail.
+\begin{center}
+    \rule{0.8\textwidth}{0.5pt}
+\end{center}
+Here we provide a proof, which is taken from \href{https://www.dpmms.cam.ac.uk/~cmw50/resources/M2PM1/M2PM1.pdf}{Cambridge analysis course notes}, see page 89.
 \begin{theorem}[Inverse Function Theorem]
-Let \(U\subseteq \R^n\) be open, and let
+\label{thm:ivt}
+Suppose that $f:\mathbb{R}^n\to\mathbb{R}^n$ is
+continuously differentiable in some open set containing
+$p$, and suppose moreover that $Df(p)$ is invertible.
+Then there exist open sets $U,V\subset\mathbb{R}^n$
+with $p\in U$, $f(p)\in V$ such that
+$f:U\to V$ is a bijection, and
+$f^{-1}:V\to U$ is continuously differentiable
+for all $y\in V$ with:
 \[
-f:U\to\R^n
-\]
-be a \(C^1\) map. Suppose that for some \(a\in U\), the derivative \(Df(a)\) is invertible. Equivalently,
-\[
-\det Df(a)\neq 0.
-\]
-Then there exist open neighborhoods \(U_0\subseteq U\) of \(a\) and \(V_0\subseteq \R^n\) of \(f(a)\) such that
-\[
-f:U_0\to V_0
-\]
-is a bijection, and its inverse
-\[
-f^{-1}:V_0\to U_0
-\]
-is also \(C^1\).
-
-Moreover,
-\[
-D(f^{-1})(f(a))=(Df(a))^{-1}.
+Df^{-1}(y)=\left[Df(f^{-1}(y))\right]^{-1}.
 \]
 \end{theorem}
-The theorem says that invertibility of the derivative at one point forces invertibility of the nonlinear map on small neighborhoods.
+\begin{remark}
+    The theorem says that invertibility of the derivative at one point forces invertibility of the nonlinear map on small neighborhoods.
+\end{remark}
+%================================================
+% Proof of the Inverse Function Theorem
+%================================================
+\subsection*{Proof of the Inverse Function Theorem}
 
-For the proof, see page 89 of the \href{https://www.dpmms.cam.ac.uk/~cmw50/resources/M2PM1/M2PM1.pdf}{analysis course notes}.
+We will prove the inverse function theorem in parts,
+with several lemmas. There are three main parts to the proof:
+
+\begin{enumerate}
+
+    \item We first establish that if we restrict the
+    domain to a sufficiently small ball about $p$,
+    then $f$ is injective (Lemma~\ref{lem:ivt-injective}).
+
+    \item Next we show that the range of $f$ includes
+    a small ball around $f(p)$ (Lemma~\ref{lem:ivt-surjective}).
+    This is enough to establish the existence of open
+    sets $U,V$ with $p\in U$, $f(p)\in V$ such that
+    $f:U\to V$ is a bijection (Corollary~\ref{cor:ivt-bijection}).
+
+    \item Finally, we establish that
+    $f^{-1}:V\to U$ is differentiable (Lemma~\ref{lem:ivt-inverse-differentiable}).
+
+\end{enumerate}
+
+Before we start, we first prove a result about functions
+with bounded derivatives. We show that such a function
+is necessarily Lipschitz.
+%================================================
+% Bounded derivatives and Lipschitz continuity
+%================================================
+
+\begin{lemma}
+\label{lem:ivt-lipschitz}
+Let $B_r(p)\subset\mathbb{R}^n$ be a ball and let
+$f:B_r(p)\to\mathbb{R}^n$ be continuously differentiable.
+Suppose there exists $M>0$ such that
+\[
+|D_jf^i(x)|<M
+\]
+for all $x\in B_r(p)$ and all $i,j=1,\ldots,n$. Then:
+\[
+\|f(x)-f(y)\|\leq nM\|x-y\|
+\]
+for all $x,y\in B_r(p)$.
+\end{lemma}
+
+\begin{proof}
+Fix $x,y\in B_r(p)$. Since the ball is convex, the line
+segment $x+t(y-x)$ belongs to $B_r(p)$ for every $t\in[0,1]$.
+For each $j$, consider the function
+$g^j:[0,1]\to\mathbb{R}$ given by:
+\[
+g^j(t)=f^j(x+t(y-x))
+\]
+
+Applying the mean value theorem, there exists
+$\tau\in(0,1)$ such that:
+\[
+g^j(1)-g^j(0)=(g^j)'(\tau).
+\]
+
+By the chain rule, this implies:
+\[
+f^j(y)-f^j(x)
+=
+\sum_{i=1}^{n}
+(y-x)^iD_if^j(x+\tau(y-x)).
+\]
+
+We estimate with the Cauchy--Schwarz inequality:
+\begin{align*}
+\left|f^j(y)-f^j(x)\right|
+&\leq
+\|y-x\|
+\sqrt{
+\sum_{i=1}^{n}
+\left[D_if^j(x+\tau(y-x))\right]^2
+}
+\\
+&\leq \sqrt{n}M\|x-y\|.
+\end{align*}
+
+Now since
+$\|x\|\leq\sqrt{n}\max|x^j|$, we deduce:
+\[
+\|f(y)-f(x)\|
+\leq
+\sqrt n\max_{j=1,\ldots,n}
+\left|f^j(y)-f^j(x)\right|
+\leq nM\|x-y\|.
+\]
+\end{proof}
+
+Next we show that, provided we restrict our attention
+to a sufficiently small neighbourhood of $p$, $f$
+is injective (i.e.\ one-to-one).
+
+
+%================================================
+% Local injectivity
+%================================================
+
+\begin{lemma}
+\label{lem:ivt-injective}
+Suppose that $f:\mathbb{R}^n\to\mathbb{R}^n$
+is continuously differentiable in some open set
+containing $p$, and suppose moreover that $Df(p)$
+is invertible. Then for $\delta$ sufficiently small,
+$f:B_\delta(p)\to\mathbb{R}^n$ is injective.
+\end{lemma}
+
+\begin{proof}
+First, let $\lambda$ be the linear transformation
+$\lambda=Df(p)$. By assumption $\lambda$ is
+non-singular, and clearly
+$f:B_\delta(p)\to\mathbb{R}^n$ is injective if and
+only if
+$g=\lambda^{-1}\circ f:B_\delta(p)\to\mathbb{R}^n$
+is injective. We calculate:
+\[
+Dg(p)
+=
+D(\lambda^{-1})(f(p))\circ Df(p)
+=
+\lambda^{-1}\circ Df(p)
+=
+\iota,
+\]
+where $\iota:\mathbb{R}^n\to\mathbb{R}^n$ is the
+identity transformation.
+
+Since $g$ is continuously differentiable on an open
+set containing $p$, there exists $\delta$ such that:
+\[
+\left|D_ig^j(x)-D_ig^j(p)\right|
+<
+\frac{1}{2n},
+\]
+for all $x\in B_\delta(p)$. Since $Dg(p)=\iota$,
+this implies that if we set $h(x)=g(x)-x$, we have:
+\[
+|D_ih^j(x)|<\frac{1}{2n}.
+\]
+
+Applying Lemma~\ref{lem:ivt-lipschitz} to $h$, we find:
+\[
+\|g(x_1)-x_1-(g(x_2)-x_2)\|
+\leq
+\frac{1}{2}\|x_1-x_2\|,
+\]
+for all $x_1,x_2\in B_\delta(p)$.
+
+The reverse triangle inequality gives us:
+\begin{align*}
+\|x_1-x_2\|-\|g(x_1)-g(x_2)\|
+&\leq
+\|x_1-x_2-(g(x_1)-g(x_2))\|
+\\
+&\leq
+\frac{1}{2}\|x_1-x_2\|,
+\end{align*}
+which on rearranging gives us:
+\begin{equation}
+\|x_1-x_2\|
+\leq
+2\|g(x_1)-g(x_2)\|.
+\label{eq:ivt-injectivity-bound}
+\end{equation}
+
+Now suppose that $g(x_1)=g(x_2)$. We conclude
+that $\|x_1-x_2\|=0$, so that $x_1=x_2$ and
+$g$ is indeed injective on $B_\delta(p)$.
+\end{proof}
+
+This tells us that the map
+$f:B_\delta(p)\to f(B_\delta(p))$
+is one-to-one and onto (by definition of
+$f(B_\delta(p))$), hence it is invertible.
+The next step will be to show that $f(B_\delta(p))$
+contains a small open ball around $f(p)$.
+
+
+%================================================
+% Local surjectivity
+%================================================
+
+\begin{lemma}
+\label{lem:ivt-surjective}
+Under the hypotheses of Lemma~\ref{lem:ivt-injective},
+there exists $\kappa>0$, $\delta>0$ such that
+for all $y\in B_\kappa(f(p))$ there exists a unique
+$x\in B_\delta(p)$ with $f(x)=y$.
+\end{lemma}
+
+\begin{proof}
+We first note that the map
+$x\mapsto\det Df(x)$ is continuous in a neighbourhood
+of $p$, so we can find $\delta_1>0$ such that
+$\det Df(x)\neq 0$ for $x\in B_{\delta_1}(p)$.
+Next we apply Lemma~\ref{lem:ivt-injective} to deduce the existence
+of $\delta_2>0$ such that
+$f:B_{2\delta_2}(p)\to\mathbb{R}^n$ is injective.
+Choose $\delta_2$ small enough that the estimate in
+\eqref{eq:ivt-injectivity-bound} also holds on $B_{2\delta_2}(p)$.
+We set
+\[
+\delta=\min\{\delta_1,\delta_2\}.
+\]
+
+Next, we have that
+\[
+\partial B_\delta(p)
+=
+\{x\in\mathbb{R}^n:\|x-p\|=\delta\}
+\]
+is compact, and its continuous image
+$f(\partial B_\delta(p))$ is therefore compact.
+Since the norm is a continuous function, the map:
+\[
+\begin{array}{rcl}
+h:f(\partial B_\delta(p)) &\longrightarrow& \mathbb{R}\\
+y &\longmapsto& \|y-f(p)\|,
+\end{array}
+\]
+is continuous, and by the extreme value theorem
+$h(y)$ achieves its minimum for some
+$y_0\in f(\partial B_\delta(p))$.
+
+By the injectivity of
+$f:B_{2\delta}(p)\to\mathbb{R}^n$, we have that
+$y_0\neq f(p)$, and so
+\[
+\|f(x)-f(p)\|
+\geq
+\|y_0-f(p)\|=d>0
+\]
+for all $x\in\partial B_\delta(p)$.
+Let us set $\kappa=d/2$. For every
+$x\in\partial B_\delta(p)$ and $y\in B_\kappa(f(p))$,
+the reverse triangle inequality gives
+\[
+\|y-f(x)\|
+\geq \|f(x)-f(p)\|-\|y-f(p)\|
+\geq d-\|y-f(p)\|
+>\frac{d}{2}>\|y-f(p)\|.
+\]
+Hence:
+\begin{equation}
+\|y-f(p)\|<\|y-f(x)\|.
+\label{eq:ivt-boundary-distance}
+\end{equation}
+
+Now we will show that for any $y\in B_\kappa(f(p))$
+there is a unique $x\in B_\delta(p)$ with $f(x)=y$.
+To see this, fix $y\in B_\kappa(f(p))$ and define
+the function:
+\[
+\begin{array}{rcl}
+g:\overline{B_\delta(p)} &\longrightarrow& \mathbb{R}\\
+x &\longmapsto& \|y-f(x)\|^2,
+\end{array}
+\]
+
+This function is continuous on the compact set
+$\overline{B_\delta(p)}$, and hence achieves a
+minimum at $x_0\in\overline{B_\delta(p)}$.
+Now, if $x_0\in\partial B_\delta(p)$, then by
+\eqref{eq:ivt-boundary-distance} we have $g(p)<g(x_0)$, a contradiction,
+so it must be that $x_0\in B_\delta(p)$.
+
+By the chain rule, using the derivative of the squared
+Euclidean norm, $D(\|\cdot\|^2)(z)[v]=2\langle z,v\rangle$,
+we have that $g$ is differentiable in $B_\delta(p)$ and:
+\[
+Dg(x)[h]
+=
+-2\langle y-f(x),Df(x)[h]\rangle
+=
+-2\sum_{i,j=1}^{n}
+(y^i-f^i(x))D_jf^i(x)h^j.
+\]
+
+Since $x_0$ is an interior minimum of a differentiable
+function, Fermat's theorem gives $Dg(x_0)=0$.
+Evaluating this zero linear map on each standard basis
+vector $e_j$, we conclude:
+\[
+0=
+-2\sum_{i=1}^{n}
+(y^i-f^i(x_0))D_jf^i(x_0),
+\]
+for all $j=1,\ldots,n$. However, for
+$x\in B_\delta(p)$, we know that
+$\det Df(x)\neq 0$, so that the matrix $Df(x_0)$
+is invertible. In matrix notation the preceding equations are
+\[
+Df(x_0)^{\mathsf T}(y-f(x_0))=0.
+\]
+Since $Df(x_0)^{\mathsf T}$ is also invertible, we conclude that:
+\[
+y^i-f^i(x_0)=0
+\]
+for all $i=1,\ldots,n$, so that $f(x_0)=y$.
+Since $f:B_\delta(p)\to\mathbb{R}^n$ is injective
+by construction, $x_0$ is unique.
+\end{proof}
+
+Let's sum up the content of these two Lemmas as follows:
+
+
+%================================================
+% Local bijectivity
+%================================================
+
+\begin{corollary}
+\label{cor:ivt-bijection}
+Suppose that $f:\mathbb{R}^n\to\mathbb{R}^n$
+is continuously differentiable in some open set
+containing $p$, and suppose moreover that $Df(p)$
+is invertible. Then there exist open sets
+$U,V\subset\mathbb{R}^n$ with $p\in U$,
+$f(p)\in V$ such that $f:U\to V$ is a bijection.
+\end{corollary}
+
+\begin{proof}
+With the notation of Lemma~\ref{lem:ivt-surjective}, we set
+$V=B_\kappa(f(p))$ and
+$U=B_\delta(p)\cap f^{-1}(V)$.
+By Lemma~\ref{lem:ivt-surjective}, we have that $f:U\to V$ is a
+bijection. Moreover, $p\in U$ and $f(p)\in V$.
+The set $V$ is open because it is an open ball.
+Since $f$ is continuous on $B_\delta(p)$, the preimage
+of $V$ under $f|_{B_\delta(p)}$ is open in $B_\delta(p)$.
+As $B_\delta(p)$ is open in $\mathbb{R}^n$, $U$ is open
+in $\mathbb{R}^n$.
+\end{proof}
+
+To complete the proof of the inverse function theorem,
+it remains to establish that $f^{-1}:V\to U$
+is differentiable.
+
+
+%================================================
+% Differentiability of the inverse
+%================================================
+
+\begin{lemma}
+\label{lem:ivt-inverse-differentiable}
+For the open sets $U,V$ constructed in
+Corollary~\ref{cor:ivt-bijection}, the inverse
+function $f^{-1}:V\to U$ is continuously differentiable
+on $V$ with:
+\[
+Df^{-1}(y)=\left[Df(f^{-1}(y))\right]^{-1},
+\]
+for all $y\in V$.
+\end{lemma}
+
+\begin{proof}
+First, note that by \eqref{eq:ivt-injectivity-bound} we have for any
+$x_1,x_2\in U$:
+\[
+\|x_1-x_2\|
+\leq
+2\left\|Df(p)^{-1}[f(x_1)-f(x_2)]\right\|
+\leq
+2M\|f(x_1)-f(x_2)\|,
+\]
+where $M=\|Df(p)^{-1}\|_{\mathrm{op}}>0$ is the operator norm of the inverse linear map.
+Rewriting this, we conclude that there exists
+$M>0$ such that:
+\begin{equation}
+\left\|f^{-1}(y_1)-f^{-1}(y_2)\right\|
+\leq
+2M\|y_1-y_2\|,
+\label{eq:ivt-inverse-lipschitz}
+\end{equation}
+for any $y_1,y_2\in V$, which implies $f^{-1}$
+is (uniformly) continuous on $V$.
+
+Now, suppose $y\in V$ and $x\in U$ with
+$y=f(x)$. Let $\mu=Df(x)$, which is invertible by the choice of
+$\delta$ in Lemma~\ref{lem:ivt-surjective}. We will show that
+$f^{-1}$ is differentiable at $y$ with
+$Df^{-1}=\mu^{-1}$.
+
+To do this, we recall that since $f$ is
+differentiable at $x$, for $x_1\in U$ we have:
+\begin{equation}
+f(x_1)=f(x)+\mu(x_1-x)+\varphi(x_1-x)
+\label{eq:ivt-linear-expansion}
+\end{equation}
+where the remainder function $\varphi$ satisfies:
+\begin{equation}
+\lim_{x_1\to x}
+\frac{\varphi(x_1-x)}{\|x_1-x\|}
+=0.
+\label{eq:ivt-remainder-limit}
+\end{equation}
+
+We can rewrite \eqref{eq:ivt-linear-expansion} as:
+\[
+\mu^{-1}(f(x_1)-f(x))
+=
+x_1-x+\mu^{-1}\varphi(x_1-x).
+\]
+
+Since $f:U\to V$ is bijective, for any $y_1\in V$
+there exists $x_1\in U$ with $f(x_1)=y_1$, and
+thus:
+\[
+\mu^{-1}(y_1-y)
+=
+f^{-1}(y_1)-f^{-1}(y)
++
+\mu^{-1}\varphi
+\left(f^{-1}(y_1)-f^{-1}(y)\right).
+\]
+
+Which rearranges to give:
+\[
+f^{-1}(y_1)
+=
+f^{-1}(y)
++
+\mu^{-1}(y_1-y)
+-
+\mu^{-1}\varphi
+\left(f^{-1}(y_1)-f^{-1}(y)\right).
+\]
+
+To establish the differentiability of $f^{-1}$ at $y$,
+it suffices to show:
+\[
+\lim_{y_1\to y}
+\frac{
+\mu^{-1}\varphi
+\left(f^{-1}(y_1)-f^{-1}(y)\right)
+}{
+\|y_1-y\|
+}
+=0.
+\]
+
+Because $\mu^{-1}$ is a continuous linear map, if the
+limit inside the parentheses on the right exists, then:
+\begin{align*}
+&\lim_{y_1\to y}
+\frac{
+\mu^{-1}\varphi
+\left(f^{-1}(y_1)-f^{-1}(y)\right)
+}{
+\|y_1-y\|
+}
+\\[6pt]
+&\qquad=
+\mu^{-1}
+\left(
+\lim_{y_1\to y}
+\frac{
+\varphi\left(f^{-1}(y_1)-f^{-1}(y)\right)
+}{
+\|y_1-y\|
+}
+\right)
+\end{align*}
+
+so it's enough to show that:
+\[
+\lim_{y_1\to y}
+\frac{
+\varphi\left(f^{-1}(y_1)-f^{-1}(y)\right)
+}{
+\|y_1-y\|
+}
+=0.
+\]
+
+By the injectivity of $f^{-1}$ we can write:
+\[
+\frac{
+\varphi\left(f^{-1}(y_1)-f^{-1}(y)\right)
+}{
+\|y_1-y\|
+}
+=
+\frac{
+\varphi\left(f^{-1}(y_1)-f^{-1}(y)\right)
+}{
+\|f^{-1}(y_1)-f^{-1}(y)\|
+}
+\frac{
+\|f^{-1}(y_1)-f^{-1}(y)\|
+}{
+\|y_1-y\|
+}.
+\]
+
+Fix $\epsilon>0$. By \eqref{eq:ivt-remainder-limit} there exists $\delta$
+such that if $0<\|x_1-x\|<\delta$, we have:
+\[
+\frac{
+\|\varphi(x_1-x)\|
+}{
+\|x_1-x\|
+}
+<
+\frac{\epsilon}{1+2M}.
+\]
+
+where $M$ is as in \eqref{eq:ivt-inverse-lipschitz}. On the other hand, since
+$f^{-1}$ is continuous, there exists $\delta'$
+such that if $0<\|y_1-y\|<\delta'$ then:
+\[
+\|x_1-x\|
+=
+\|f^{-1}(y_1)-f^{-1}(y)\|
+<
+\delta.
+\]
+
+We also know from \eqref{eq:ivt-inverse-lipschitz} that:
+\[
+\frac{
+\|f^{-1}(y_1)-f^{-1}(y)\|
+}{
+\|y_1-y\|
+}
+\leq 2M.
+\]
+
+Putting this together, if $0<\|y_1-y\|<\delta'$,
+then:
+\[
+\frac{
+\left\|
+\varphi\left(f^{-1}(y_1)-f^{-1}(y)\right)
+\right\|
+}{
+\|y_1-y\|
+}
+<
+\frac{2M\epsilon}{1+2M}
+<
+\epsilon,
+\]
+thus
+\[
+\lim_{y_1\to y}
+\frac{
+\varphi\left(f^{-1}(y_1)-f^{-1}(y)\right)
+}{
+\|y_1-y\|
+}
+=0.
+\]
+This proves differentiability of the inverse at $y$, with
+\[
+Df^{-1}(y)=\mu^{-1}=
+\left[Df(f^{-1}(y))\right]^{-1}.
+\]
+Finally, $f^{-1}$ is continuous by
+\eqref{eq:ivt-inverse-lipschitz}, $Df$ is continuous by
+hypothesis, and matrix inversion is continuous on the set of
+invertible matrices (for example, by the adjugate formula).
+Therefore the map $y\mapsto [Df(f^{-1}(y))]^{-1}$ is continuous
+on $V$. Hence $f^{-1}$ is continuously differentiable.
+\end{proof}
+
+Combining Corollary~\ref{cor:ivt-bijection} with
+Lemma~\ref{lem:ivt-inverse-differentiable} completes
+the proof of Theorem~\ref{thm:ivt}.
+
 \section*{Exercises}
 \begin{example}[A linear map]
 Let

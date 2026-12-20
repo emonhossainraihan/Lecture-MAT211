@@ -84,6 +84,179 @@ rule applied to \(F(\mathbf x,g(\mathbf x))=0\). Differentiating with respect
 to \(x_i\) gives \(F_{x_i}+F_y\,\partial g/\partial x_i=0\), with both
 partials of \(F\) evaluated at \((\mathbf x,g(\mathbf x))\).
 
+\begin{center}
+    \rule{0.8\textwidth}{0.5pt}
+\end{center}
+%================================================
+% Implicit Function Theorem
+%================================================
+
+\begin{theorem}[Implicit Function Theorem]
+\label{thm:implicit-function}
+
+Suppose $f:\mathbb{R}^n\times\mathbb{R}^m
+\to\mathbb{R}^m$ is continuously differentiable in an
+open set containing
+$p=(a,b)^t\in\mathbb{R}^n\times\mathbb{R}^m$.
+Suppose also that $f(p)=0$.
+
+Let $M$ be the $m\times m$ matrix:
+\[
+M=\left(D_{n+j}f^i(p)\right),
+\qquad 1\leq i,j\leq m.
+\]
+
+If $\det M\neq 0$, there is an open set
+$A\subset\mathbb{R}^n$ containing $a$, and an open
+set $B\subset\mathbb{R}^m$ containing $b$ with the
+following property: for each $x\in A$ there is a
+unique $g(x)\in B$ such that
+\[
+f(x,g(x))=0.
+\]
+
+The function $g$ is differentiable.
+
+\end{theorem}
+
+%================================================
+% Proof of the Implicit Function Theorem
+%================================================
+
+\begin{proof}
+
+We define a new function
+\[
+F:\mathbb{R}^n\times\mathbb{R}^m
+\longrightarrow
+\mathbb{R}^n\times\mathbb{R}^m
+\]
+by
+\[
+F(x,y)=(x,f(x,y)).
+\]
+
+The Jacobian of $F$ at $p=(a,b)$ is given by:
+\[
+DF(p)=
+\left(
+\begin{array}{c|c}
+I & 0\\
+\hline
+N & M
+\end{array}
+\right).
+\]
+
+Here $I$ is the $n\times n$ identity matrix,
+$M$ is as above and $N$ is the $m\times n$ matrix
+with components:
+\[
+N=\left(D_jf^i(p)\right),
+\qquad 1\leq i\leq m,\quad 1\leq j\leq n.
+\]
+
+We have that
+\[
+\det DF(p)=\det M\neq 0,
+\]
+so we can apply the Inverse Function Theorem
+(Theorem~\ref{thm:ivt}) to deduce the existence
+of open sets
+\[
+U,V\subset\mathbb{R}^n\times\mathbb{R}^m
+\]
+with $(a,b)\in U$, $(a,0)\in V$ such that
+$F:U\to V$ has a continuously differentiable
+inverse
+\[
+h:V\to U.
+\]
+
+Choose open sets $A_0\subset\mathbb{R}^n$ and
+$B\subset\mathbb{R}^m$ containing $a$ and $b$,
+respectively, such that
+\[
+A_0\times B\subset U.
+\]
+
+Since $F$ is a homeomorphism from $U$ onto $V$,
+the set
+\[
+V_0=F(A_0\times B)
+\]
+is open and contains $(a,0)$. Hence there exists
+an open set $A\subset A_0$ containing $a$ such that
+\[
+A\times\{0\}\subset V_0.
+\]
+
+The function $h$ must have the form
+\[
+h(x,y)=(x,k(x,y))
+\]
+for some continuously differentiable function $k$
+(since $F$ has this form).
+
+Let
+\[
+\pi:\mathbb{R}^n\times\mathbb{R}^m
+\longrightarrow\mathbb{R}^m
+\]
+be the projection map
+\[
+\pi(x,y)=y.
+\]
+
+Then
+\[
+f=\pi\circ F.
+\]
+
+Now, by the associativity of composition of
+functions, we deduce:
+\begin{align*}
+f(x,k(x,y))
+&=f\circ h(x,y)\\
+&=(\pi\circ F)\circ h(x,y)\\
+&=\pi\circ(F\circ h)(x,y)\\
+&=\pi(x,y)\\
+&=y.
+\end{align*}
+
+Thus,
+\[
+f(x,k(x,0))=0,
+\]
+so we can take
+\[
+\boxed{g(x)=k(x,0).}
+\]
+
+Since $(x,0)\in V_0$ for every $x\in A$, we have
+$g(x)\in B$.
+
+Furthermore, if $\widetilde{y}\in B$ satisfies
+$f(x,\widetilde{y})=0$, then
+\[
+F(x,\widetilde{y})
+=(x,0)
+=F(x,g(x)).
+\]
+
+By the injectivity of $F$ on $U$, we conclude that
+\[
+\widetilde{y}=g(x).
+\]
+
+Therefore, $g(x)$ is unique.
+
+Since $k$ is continuously differentiable,
+the function $g(x)=k(x,0)$ is also continuously
+differentiable.
+
+\end{proof}
+
 \begin{example}
 For \(F(x,y)=x^2+y^2-1\), we have \(F_y=2y\). The theorem gives a local
 graph \(y=g(x)\) wherever \(y\ne 0\), with slope

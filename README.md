@@ -23,6 +23,16 @@ latexmk -pdf -outdir=build main.tex
 
 The build writes `build/main.pdf` and its auxiliary files to `build/`. The checked-in [main.pdf](main.pdf) is the published copy.
 
+## Development
+
+Always pull the latest commit from github:
+
+```sh
+git pull origin main
+```
+
+Otherwise, you may face conflict issues. 
+
 ## Reference Books
 - Multivariable Mathematics: Linear Algebra, Multivariable Calculus, and Manifolds by Theodore Shifrin
 - Calculus on Manifold by Michael Spivak
